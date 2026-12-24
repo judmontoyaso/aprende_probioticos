@@ -1,82 +1,77 @@
-"use client";
-import { useState } from "react";
-import Link from "next/link";
+'use client';
+
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { useState } from 'react';
+import { CONTACT_TYPES } from '@/lib/contact';
+
+const LABELS: Record<(typeof CONTACT_TYPES)[number], string> = {
+  General: 'Una pregunta',
+  Colaboración: 'Colaborar o anunciarme',
+  Contenido: 'Una corrección o sugerencia',
+  Privacidad: 'Mis datos y privacidad',
+  Tienda: 'Añadir una tienda al directorio',
+};
 
 export default function ContactForm() {
-  const [nombre, setNombre] = useState("");
-  const [email, setEmail] = useState("");
-  const [mensaje, setMensaje] = useState("");
-  const [tipo, setTipo] = useState("General");
-  const [status, setStatus] = useState<string|null>(null);
-  const [loading, setLoading] = useState(false);
+  const requested = useSearchParams()?.get('tipo');
+  const initial = CONTACT_TYPES.find((t) => t === requested) ?? 'General';
+  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [sending, setSending] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true);
+    const form = e.currentTarget;
+    setSending(true);
     setStatus(null);
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nombre, email, mensaje, tipo })
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
       const data = await res.json();
-      if (data.ok) {
-        setStatus("¡Mensaje enviado correctamente!");
-        setNombre(""); setEmail(""); setMensaje(""); setTipo("General");
-      } else {
-        setStatus("Hubo un error al enviar el mensaje. Intenta de nuevo.");
-      }
+      if (data.ok) form.reset();
+      setStatus(data.ok ? { ok: true, text: 'Mensaje enviado. Gracias por escribir.' } : { ok: false, text: data.error });
     } catch {
-      setStatus("No se pudo conectar con el servidor.");
+      setStatus({ ok: false, text: 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.' });
+    } finally {
+      setSending(false);
     }
-    setLoading(false);
   };
 
   return (
-    <form className="space-y-6" onSubmit={handleSubmit}>
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Tipo de consulta *
-        </label>
-        <select value={tipo} onChange={e => setTipo(e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors">
-          <option value="General">General</option>
-          <option value="Colaboración">Colaboración</option>
-          <option value="Contenido">Contenido</option>
-          <option value="Privacidad">Privacidad</option>
+    <form onSubmit={submit} className="space-y-6">
+      <label className="block font-semibold">
+        ¿De qué se trata?
+        <select name="tipo" defaultValue={initial} className="field mt-2 font-normal">
+          {CONTACT_TYPES.map((t) => <option key={t} value={t}>{LABELS[t]}</option>)}
         </select>
+      </label>
+      <label className="block font-semibold">
+        Nombre
+        <input name="nombre" autoComplete="name" required maxLength={100} className="field mt-2 font-normal" />
+      </label>
+      <label className="block font-semibold">
+        Correo
+        <input name="email" type="email" autoComplete="email" required maxLength={254} className="field mt-2 font-normal" />
+      </label>
+      <label className="block font-semibold">
+        Mensaje
+        <textarea name="mensaje" required minLength={5} maxLength={5000} rows={6} className="field mt-2 font-normal" />
+      </label>
+      {/* Trampa para bots: oculta a las personas y a los lectores de pantalla */}
+      <div aria-hidden className="absolute -left-[9999px]">
+        <label>Web<input name="web" tabIndex={-1} autoComplete="off" /></label>
       </div>
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">Nombre *</label>
-        <input type="text" name="nombre" required value={nombre} onChange={e => setNombre(e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors" />
-      </div>
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">Email *</label>
-        <input type="email" name="email" required value={email} onChange={e => setEmail(e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors" />
-      </div>
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">Mensaje *</label>
-        <textarea name="mensaje" required rows={5} value={mensaje} onChange={e => setMensaje(e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors"></textarea>
-      </div>
-      <div className="bg-gray-50 p-4 rounded-xl">
-        <div className="text-sm text-gray-600 space-y-2">
-          <p className="font-medium">* Campos requeridos</p>
-          <p>
-            Al enviar este formulario, aceptas nuestros{' '}
-            <Link href="/terminos-servicio" className="text-green-600 hover:text-green-700 underline font-medium">
-              Términos de Servicio
-            </Link>{' '}
-            y{' '}
-            <Link href="/politica-privacidad" className="text-green-600 hover:text-green-700 underline font-medium">
-              Política de Privacidad
-            </Link>.
-          </p>
-        </div>
-      </div>
-      <button type="submit" disabled={loading} className="w-full py-3 px-6 bg-green-600 text-white font-semibold rounded-xl shadow hover:bg-green-700 transition-colors">
-        {loading ? "Enviando..." : "Enviar mensaje"}
+      <p className="text-gris">
+        Usaremos tus datos solo para responderte. Más detalles en la{' '}
+        <Link href="/politica-privacidad" className="link">política de privacidad</Link>.
+      </p>
+      <button type="submit" disabled={sending} className="btn disabled:opacity-60">
+        {sending ? 'Enviando…' : 'Enviar mensaje'}
       </button>
-      {status && <div className="text-center text-sm mt-2 text-green-700">{status}</div>}
+      <p role="status" className={`font-semibold ${status && !status.ok ? 'text-red-800' : ''}`}>{status?.text}</p>
     </form>
   );
 }

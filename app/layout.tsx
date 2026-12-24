@@ -1,127 +1,54 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import CookieConsent from "./components/CookieConsent";
-import Navbar from "./components/Navbar";
-import Breadcrumbs from "./components/Breadcrumbs";
-import Footer from "./components/Footer";
-import Analytics from "./components/Analytics";
-import Verification from "./components/Verification";
-import GlobalSchema from "./components/GlobalSchema";
-import HrefLangTags from "./components/HrefLangTags";
-import InternationalSEO from "./components/InternationalSEO";
-import AdLayout from "./components/AdLayout";
+import type { Metadata, Viewport } from 'next';
+import { Figtree, Young_Serif } from 'next/font/google';
+import './globals.css';
+import { SITE } from '@/lib/site';
+import Consent from './ui/Consent';
+import Footer from './ui/Footer';
+import Header from './ui/Header';
+import JsonLd from './ui/JsonLd';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap", // Optimización para Core Web Vitals
-});
+const figtree = Figtree({ variable: '--font-figtree', subsets: ['latin', 'latin-ext'] });
+const young = Young_Serif({ variable: '--font-young', weight: '400', subsets: ['latin', 'latin-ext'] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap", // Optimización para Core Web Vitals
-});
+const description =
+  'Recetas de yogur, kéfir, kombucha y chucrut con un planificador de lotes, y guías claras sobre probióticos.';
 
 export const metadata: Metadata = {
-  title: "Probióticos Para Todos - Información basada en evidencia científica",
-  description: "Sitio informativo sobre probióticos basado en evidencia científica. Aprende sobre sus beneficios, cómo elegirlos y su impacto en la salud.",
-  keywords: "probióticos, salud intestinal, microbiota, bacterias beneficiosas, suplementos probióticos, lactobacillus, bifidobacterium, salud digestiva",
-  authors: [{ name: "Probióticos Para Todos" }],
-  category: "Health",
-  creator: "Probióticos Para Todos",
-  publisher: "Probióticos Para Todos",
-  robots: {
-    index: true,
-    follow: true,
-  },
+  metadataBase: new URL(SITE.url),
+  title: { default: `${SITE.name}: fermenta en casa`, template: `%s | ${SITE.name}` },
+  description,
   openGraph: {
-    title: "Probióticos Para Todos - Información basada en evidencia científica",
-    description: "Todo lo que necesitas saber sobre probióticos, sus beneficios y cómo elegir los mejores para tu salud digestiva.",
-    url: "https://probioticosparatodos.com",
-    siteName: "Probióticos Para Todos",
-    locale: "es_ES",
-    type: "website",
-    images: [
-      {
-        url: "/images/probiotics-hero.png",
-        width: 1200,
-        height: 630,
-        alt: "Probióticos Para Todos",
-      },
-    ],
+    siteName: SITE.name,
+    locale: 'es_ES',
+    type: 'website',
+    images: ['/images/probiotic_foods.webp'],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Probióticos Para Todos - Información basada en evidencia científica",
-    description: "Todo lo que necesitas saber sobre probióticos, sus beneficios y cómo elegir los mejores para tu salud digestiva.",
-    images: ["/images/probiotics-hero.png"],
-  },
-  alternates: {
-    canonical: "https://probioticosparatodos.com",
-  },
-  icons: {
-    icon: '/las-bacterias-intestinales.ico',
-    shortcut: '/las-bacterias-intestinales.ico',
-    apple: '/las-bacterias-intestinales.ico',
-  },
-  metadataBase: new URL('https://probioticosparatodos.com'),
+  twitter: { card: 'summary_large_image' },
+  icons: { icon: '/las-bacterias-intestinales.ico' },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: '#4b1238' };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
-      <head>
-        {/* Esquemas globales de Schema.org */}
-        <GlobalSchema />
-        
-        {/* Verificación de sitios */}
-        <Verification 
-          googleSiteVerification="YOUR_GOOGLE_VERIFICATION_ID"
-          bingSiteVerification="YOUR_BING_VERIFICATION_ID"
+    <html lang="es" className={`${figtree.variable} ${young.variable}`}>
+      <body className="flex min-h-screen flex-col antialiased">
+        <a href="#contenido" className="sr-only focus:not-sr-only focus:bg-col focus:p-4 focus:text-tinta">
+          Saltar al contenido
+        </a>
+        <Header />
+        <main id="contenido">{children}</main>
+        <Footer />
+        <Consent />
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@graph': [
+              { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/images/logo_transparente.webp`, email: SITE.email },
+              { '@type': 'WebSite', '@id': `${SITE.url}/#web`, name: SITE.name, url: SITE.url, inLanguage: 'es', publisher: { '@id': `${SITE.url}/#org` } },
+            ],
+          }}
         />
-        
-        {/* Preconectar con dominios importantes para mejorar performance */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://www.google-analytics.com" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        
-        {/* Google AdSense */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4689214255850199"
-          crossOrigin="anonymous"
-        />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white`}
-      >
-        {/* Componentes dinámicos para SEO internacional */}
-        <HrefLangTags />
-        <InternationalSEO />
-        
-        <div className="flex flex-col min-h-screen">
-          <Navbar />
-          <Breadcrumbs />
-          <main className="flex-grow">
-            <AdLayout>
-              {children}
-            </AdLayout>
-          </main>
-          <Footer />
-        </div>
-        <CookieConsent />
-        
-        {/* Usar nuestro componente de Analytics mejorado */}
-        <Analytics />
       </body>
     </html>
   );

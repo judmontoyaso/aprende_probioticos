@@ -1,4 +1,4 @@
-export const CONTACT_TYPES = ['General', 'Colaboración', 'Contenido', 'Privacidad'] as const;
+export const CONTACT_TYPES = ['General', 'Colaboración', 'Contenido', 'Privacidad', 'Tienda'] as const;
 
 export interface ContactMessage {
   nombre: string;

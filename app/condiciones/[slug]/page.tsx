@@ -1,55 +1,58 @@
-'use client';
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import AdSlot from '../../ui/AdSlot';
+import Faq from '../../ui/Faq';
+import PageHead from '../../ui/PageHead';
+import Studies from '../../ui/Studies';
+import { condicionesData, condicionSlugs } from '../data';
 
-import { useParams } from 'next/navigation';
-import { useState, useEffect } from 'react';
-import CondicionTemplate from '../../templates/CondicionTemplate';
-import { condicionesData, type CondicionData } from '../data';
+export const dynamicParams = false;
 
-export default function CondicionPage() {
-  const params = useParams();
-  const slug = params?.slug as string;
-  const [condicionData, setCondicionData] = useState<CondicionData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+export function generateStaticParams() {
+  return condicionSlugs.map((slug) => ({ slug }));
+}
 
-  useEffect(() => {
-    // En un entorno de producción, esto podría ser una llamada a la API
-    try {
-      if (typeof slug !== 'string') {
-        throw new Error('Slug no válido');
-      }
+type Props = { params: Promise<{ slug: string }> };
 
-      const data = condicionesData[slug];
-      
-      if (!data) {
-        throw new Error('Artículo no encontrado');
-      }
-      
-      setCondicionData(data);
-      setLoading(false);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Error desconocido');
-      setLoading(false);
-    }
-  }, [slug]);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const c = condicionesData[slug];
+  if (!c) return {};
+  return {
+    title: c.titulo,
+    description: c.descripcion,
+    alternates: { canonical: `/condiciones/${slug}` },
+    openGraph: { images: [c.imagenPrincipal.src] },
+  };
+}
 
-  if (loading) {
-    return (
-      <div className="container mx-auto px-4 py-20 text-center">
-        <div className="inline-block h-12 w-12 animate-spin rounded-full border-4 border-solid border-green-600 border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]"></div>
-        <p className="mt-4 text-lg text-gray-600">Cargando artículo...</p>
+export default async function ConditionPage({ params }: Props) {
+  const c = condicionesData[(await params).slug];
+  if (!c) notFound();
+  // Textos propios de app/condiciones/data.ts, no de visitantes
+  const html = c.introduccion + c.seccionesContenido.map((s) => `<h2>${s.titulo}</h2>${s.contenido}`).join('');
+  return (
+    <>
+      <PageHead
+        title={c.titulo}
+        intro={c.descripcion}
+        crumbs={[{ href: '/guias', label: 'Guías' }, { href: '/condiciones', label: 'Problemas de salud' }]}
+      />
+      <div className="wrap py-12">
+        <Image src={c.imagenPrincipal.src} alt={c.imagenPrincipal.alt} width={1200} height={800} preload sizes="(max-width: 768px) 92vw, 760px" className="mb-10 h-auto w-full max-w-[48rem] rounded-lg" />
+        <div className="prose max-w-[70ch]" dangerouslySetInnerHTML={{ __html: html.replace(/ class="[^"]*"/g, '') }} />
+        <div className="prose mt-14 max-w-[70ch]">
+          <h2>Cepas estudiadas</h2>
+          {c.cepasRecomendadas.map((x) => <p key={x.nombre}><strong>{x.nombre}.</strong> {x.descripcion}</p>)}
+          {c.consejo && <blockquote>{c.consejo}</blockquote>}
+        </div>
+        <AdSlot />
+        <div className="mt-14 space-y-14">
+          <Studies items={c.estudiosRelevantes} />
+          <Faq items={c.faq} />
+        </div>
       </div>
-    );
-  }
-
-  if (error || !condicionData) {
-    return (
-      <div className="container mx-auto px-4 py-20 text-center">
-        <h1 className="text-3xl font-bold text-red-600 mb-4">Error</h1>
-        <p className="text-lg text-gray-600">{error || 'No se pudo cargar el artículo'}</p>
-      </div>
-    );
-  }
-
-  return <CondicionTemplate {...condicionData} />;
-} 
+    </>
+  );
+}

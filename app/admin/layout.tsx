@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import AdminGuard from './AdminGuard';
 
 export const metadata: Metadata = {
@@ -22,16 +23,15 @@ export default function AdminLayout({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between h-16">
               <div className="flex items-center">
-                <a href="/admin" className="text-xl font-bold">
+                <Link href="/admin" className="text-xl font-bold">
                   📊 Panel de Administración
-                </a>
+                </Link>
                 <div className="ml-10 flex items-baseline space-x-4">
-                  <a
-                    href="/admin/articles"
+                  <Link href="/admin/articles"
                     className="px-3 py-2 rounded-md text-sm font-medium hover:bg-[#275b9e] transition-colors"
                   >
                     Artículos
-                  </a>
+                  </Link>
                   <a
                     href="/"
                     target="_blank"
@@ -46,7 +46,7 @@ export default function AdminLayout({
         </nav>
 
         {/* Content */}
-        <main>{children}</main>
+        <div>{children}</div>
       </div>
     </AdminGuard>
   );

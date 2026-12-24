@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Article } from '@/lib/supabase/types';
 import { getAdminClient } from '@/lib/supabase/browser';
 import { revalidate } from '../auth';
@@ -12,58 +12,37 @@ interface ArticleFormProps {
   onCancel: () => void;
 }
 
+/** Fecha en el formato de `datetime-local`, en la hora de quien edita. */
+function toLocalInput(date: Date): string {
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
+
+function initialData(article: Article | null) {
+  return {
+    slug: article?.slug ?? '',
+    title: article?.title ?? '',
+    description: article?.description ?? '',
+    content: article?.content ?? '',
+    image_url: article?.image_url ?? '',
+    image_alt: article?.image_alt ?? '',
+    category: article?.category ?? 'salud-humana',
+    published_at: toLocalInput(article ? new Date(article.published_at) : new Date()),
+    read_time: article?.read_time ?? '5 min',
+    featured: article?.featured ?? false,
+    use_template: article?.use_template ?? true,
+    author: article?.author || 'Equipo de Probióticos',
+    status: (article?.status ?? 'draft') as 'draft' | 'published' | 'archived',
+    meta_keywords: article?.meta_keywords ?? [],
+    meta_og_image: article?.meta_og_image ?? '',
+  };
+}
+
 export default function ArticleForm({ article, onSave, onCancel }: ArticleFormProps) {
   const [loading, setLoading] = useState(false);
   const [selectedImageFile, setSelectedImageFile] = useState<File | null>(null);
   const [selectedImageFileName, setSelectedImageFileName] = useState<string>(''); // Nombre personalizado
-  const [formData, setFormData] = useState({
-    slug: '',
-    title: '',
-    description: '',
-    content: '',
-    image_url: '',
-    image_alt: '',
-    category: 'salud-humana',
-    published_at: new Date().toISOString().slice(0, 16), // Formato para datetime-local
-    read_time: '5 min',
-    featured: false,
-    use_template: true,
-    author: 'Equipo de Probióticos',
-    status: 'draft' as 'draft' | 'published' | 'archived',
-    meta_keywords: [] as string[],
-    meta_og_image: '',
-  });
-
-  const [keywordsInput, setKeywordsInput] = useState('');
-
-  useEffect(() => {
-    if (article) {
-      // Convertir la fecha ISO a formato datetime-local (YYYY-MM-DDTHH:mm)
-      const publishedDate = new Date(article.published_at);
-      const localDateTime = new Date(publishedDate.getTime() - publishedDate.getTimezoneOffset() * 60000)
-        .toISOString()
-        .slice(0, 16);
-
-      setFormData({
-        slug: article.slug,
-        title: article.title,
-        description: article.description,
-        content: article.content || '',
-        image_url: article.image_url,
-        image_alt: article.image_alt,
-        category: article.category,
-        published_at: localDateTime,
-        read_time: article.read_time,
-        featured: article.featured,
-        use_template: article.use_template,
-        author: article.author || 'Equipo de Probióticos',
-        status: article.status as 'draft' | 'published' | 'archived',
-        meta_keywords: article.meta_keywords || [],
-        meta_og_image: article.meta_og_image || '',
-      });
-      setKeywordsInput((article.meta_keywords || []).join(', '));
-    }
-  }, [article]);
+  const [formData, setFormData] = useState(() => initialData(article));
+  const [keywordsInput, setKeywordsInput] = useState((article?.meta_keywords ?? []).join(', '));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
