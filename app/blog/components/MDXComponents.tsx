@@ -64,7 +64,7 @@ export const References = ({ children }: { children: React.ReactNode }) => (
 
 // Componente para cada referencia
 interface ReferenceProps {
-  number: number;
+  number: number | string;
   authors?: string;
   year?: string;
   title?: string;
@@ -131,7 +131,7 @@ export const H3 = ({ children }: { children: React.ReactNode }) => (
   </h3>
 );
 
-export const H4 = ({ number, children }: { number?: number; children: React.ReactNode }) => (
+export const H4 = ({ number, children }: { number?: number | string; children: React.ReactNode }) => (
   <h4 className="text-xl md:text-2xl lg:text-3xl font-bold text-[#163660] mb-5 mt-8 flex items-start gap-3">
     {number && (
       <span className="inline-flex items-center justify-center w-9 h-9 bg-[#48a537] text-white rounded-full text-lg font-bold flex-shrink-0">

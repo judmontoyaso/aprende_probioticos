@@ -1,8 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+/** Los resúmenes llegan de editoriales externas con etiquetas JATS/HTML: se devuelven como texto. */
+function toPlainText(markup: string): string {
+  return markup
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
-  const query = searchParams.get('query');
+  const query = searchParams.get('query')?.trim().slice(0, 200);
   const rows = '20'; // Obtener más resultados para poder randomizar
 
   if (!query) {
@@ -67,7 +80,7 @@ export async function GET(request: NextRequest) {
       journal: Array.isArray(item['container-title']) 
         ? item['container-title'][0] 
         : item['container-title'] || 'Unknown',
-      abstract: item.abstract || '',
+      abstract: toPlainText(item.abstract || ''),
       subjects: item.subject || [],
       type: item.type || 'article'
     }));

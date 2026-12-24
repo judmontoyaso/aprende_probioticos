@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Article } from '@/lib/supabase/types';
-import { getAllArticlesAdmin } from '@/lib/supabase/articles';
+import { getAdminClient } from '@/lib/supabase/browser';
 import ArticleList from './ArticleList';
 import ArticleForm from './ArticleForm';
 
@@ -19,7 +19,11 @@ export default function AdminArticlesPage() {
   const loadArticles = async () => {
     try {
       setLoading(true);
-      const data = await getAllArticlesAdmin();
+      const { data, error } = await getAdminClient()
+        .from('articles')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (error) throw error;
       setArticles(data);
     } catch (error) {
       console.error('Error loading articles:', error);

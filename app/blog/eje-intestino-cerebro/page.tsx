@@ -25,10 +25,10 @@ export const metadata: Metadata = {
     type: "article",
     publishedTime: "2025-10-27T00:00:00.000Z",
     authors: ["Equipo de Probióticos"],
-    url: "https://www.probioticos.info/blog/eje-intestino-cerebro",
+    url: "https://probioticosparatodos.com/blog/eje-intestino-cerebro",
   },
   alternates: {
-    canonical: "https://www.probioticos.info/blog/eje-intestino-cerebro",
+    canonical: "https://probioticosparatodos.com/blog/eje-intestino-cerebro",
   },
 };
 

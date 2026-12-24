@@ -41,7 +41,7 @@ export default function ComoElegir() {
     description: "Guía basada en evidencia científica para seleccionar los probióticos adecuados según tus necesidades específicas. Aprende a identificar cepas, verificar potencia UFC y elegir entre suplementos y alimentos fermentados.",
     publishDate: "2024-05-15T10:00:00+00:00",
     author: "Probióticos Para Todos",
-    image: "https://probioticosparatodos.com/images/hermo_como_elegir.png?v=2",
+    image: "https://probioticosparatodos.com/images/hermo_como_elegir.png",
     url: "https://probioticosparatodos.com/como-elegir"
   };
 
@@ -238,7 +238,7 @@ export default function ComoElegir() {
                 <figure className="relative w-full max-w-xs mx-auto lg:max-w-sm">
                   <div className="relative h-[320px] sm:h-[360px] lg:h-[400px] rounded-2xl overflow-hidden shadow-2xl">
                     <OptimizedImagePlaceholder 
-                      src="/images/hermo_como_elegir.png?v=2"
+                      src="/images/hermo_como_elegir.png"
                       alt="Persona eligiendo probióticos de forma informada"
                       width={350}
                       height={400}

@@ -132,16 +132,7 @@ CREATE POLICY "Anyone can read published articles"
   ON articles FOR SELECT 
   USING (status = 'published');
 
--- Política: Solo autenticados pueden editar (para futuro panel admin)
-CREATE POLICY "Authenticated users can insert articles" 
-  ON articles FOR INSERT 
-  TO authenticated 
-  WITH CHECK (true);
-
-CREATE POLICY "Authenticated users can update articles" 
-  ON articles FOR UPDATE 
-  TO authenticated 
-  USING (true);
+-- Escritura: las políticas están en supabase/security.sql (ejecutar después)
 
 -- Política: Todos pueden leer categorías
 CREATE POLICY "Anyone can read categories" 

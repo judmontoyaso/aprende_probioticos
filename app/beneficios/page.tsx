@@ -170,7 +170,7 @@ export default function Beneficios() {
             <div className="mb-6 flex justify-center">
               <div className="w-[400px]">
                 <OptimizedImagePlaceholder
-                  src="/images/beneficios de los probioticos.png?v=2024"
+                  src="/images/beneficios de los probioticos.png"
                   alt="Los principales beneficios de los probióticos: salud digestiva, sistema inmunológico y salud mental"
                   width={400}
                   height={300}
@@ -312,7 +312,7 @@ export default function Beneficios() {
             <div className="mb-6 flex justify-center">
               <div className="w-[500px]">
                 <OptimizedImagePlaceholder
-                  src="/images/sistema _inmune_probioticos.png?v=2024"
+                  src="/images/sistema _inmune_probioticos.png"
                   alt="Ilustración del sistema inmunológico y su relación con los probióticos intestinales"
                   width={500}
                   height={285}
@@ -410,7 +410,7 @@ export default function Beneficios() {
             <div className="mb-6 flex justify-center">
               <div className="w-[550px]">
                 <OptimizedImagePlaceholder
-                  src="/images/probioticos-eje.png?v=2024"
+                  src="/images/probioticos-eje.png"
                   alt="Conexión intestino-cerebro y probióticos para la salud mental"
                   width={700}
                   height={400}

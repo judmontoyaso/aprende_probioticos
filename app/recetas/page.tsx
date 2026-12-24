@@ -356,7 +356,7 @@ export default function RecetasIndexPage() {
             "@type": "CollectionPage",
             "name": "Recetas Probióticas Caseras",
             "description": "Colección de recetas de alimentos fermentados ricos en probióticos naturales",
-            "url": "https://probioticos-nicho.com/recetas",
+            "url": "https://probioticosparatodos.com/recetas",
             "mainEntity": {
               "@type": "ItemList",
               "numberOfItems": recetaSlugs.length,
@@ -365,7 +365,7 @@ export default function RecetasIndexPage() {
                 "position": index + 1,
                 "name": recetasData[slug].titulo,
                 "description": recetasData[slug].descripcion,
-                "url": `https://probioticos-nicho.com/recetas/${slug}`,
+                "url": `https://probioticosparatodos.com/recetas/${slug}`,
                 "image": recetasData[slug].imagenPrincipal.src
               }))
             }

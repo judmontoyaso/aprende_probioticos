@@ -240,7 +240,7 @@ export default function ResearchSearchClient() {
                       {/* Abstract (if available) */}
                       {article.abstract && (
                         <div className="mb-4 text-gray-700 text-sm line-clamp-3">
-                          <div dangerouslySetInnerHTML={{ __html: article.abstract.replace(/<\/?jats:[^>]*>/g, '') }} />
+                          {article.abstract}
                         </div>
                       )}
 

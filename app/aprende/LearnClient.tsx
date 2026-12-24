@@ -342,14 +342,7 @@ export default function LearnClient() {
                       <span className="text-xl">📝</span>
                       Resumen
                     </h4>
-                    <div 
-                      className="text-gray-700 leading-relaxed"
-                      dangerouslySetInnerHTML={{ 
-                        __html: result.article.abstract
-                          .replace(/<\/?jats:[^>]*>/g, '')
-                          .replace(/<p>/g, '<p class="mb-3">')
-                      }} 
-                    />
+                    <p className="text-gray-700 leading-relaxed">{result.article.abstract}</p>
                   </div>
                 )}
 

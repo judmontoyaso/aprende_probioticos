@@ -18,7 +18,7 @@ export function TemporaryBanner({ className = "", alt = "Banner promocional Prob
     <div className={`my-4 ${className}`}>
       <div className="relative group">
         <SafeImage
-          src="/images/banner.png?v=2024"
+          src="/images/banner.png"
           alt={alt}
           width={300}
           height={600}

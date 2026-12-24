@@ -24,6 +24,11 @@ function removeFrontmatter(content: string): string {
   return content.replace(frontmatterRegex, '').trim();
 }
 
+/** `number={3}` → `number="3"`: con el JavaScript bloqueado se perderían las expresiones. */
+function numbersToStrings(content: string): string {
+  return content.replace(/=\{(\d+)\}/g, '="$1"');
+}
+
 
 
 export async function generateMetadata({ params }: ArticleTemplateProps): Promise<Metadata> {
@@ -51,11 +56,11 @@ export async function generateMetadata({ params }: ArticleTemplateProps): Promis
       description: article.description,
       type: "article",
       authors: [article.author],
-      url: `https://www.probioticos.info/blog/${article.slug}`,
+      url: `https://probioticosparatodos.com/blog/${article.slug}`,
       images: [article.image_url],
     },
     alternates: {
-      canonical: `https://www.probioticos.info/blog/${article.slug}`,
+      canonical: `https://probioticosparatodos.com/blog/${article.slug}`,
     },
   };
 }
@@ -78,7 +83,7 @@ export default async function ArticleTemplate({ params }: ArticleTemplateProps) 
   const relatedArticles = await getRelatedArticles(slug, 2);
 
   // Limpiar frontmatter del contenido
-  const cleanContent = removeFrontmatter(article.content);
+  const cleanContent = numbersToStrings(removeFrontmatter(article.content));
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-green-50">
@@ -138,7 +143,12 @@ export default async function ArticleTemplate({ params }: ArticleTemplateProps) 
 
         {/* Contenido MDX */}
         <div className="article-content max-w-none mb-12 prose prose-lg prose-headings:text-[#163660] prose-h2:text-3xl prose-h2:font-bold prose-h2:mb-6 prose-h3:text-2xl prose-h3:font-bold prose-h3:text-[#275b9e] prose-p:text-gray-700 prose-p:leading-relaxed prose-a:text-[#4071b4] prose-a:no-underline hover:prose-a:underline prose-strong:text-[#163660] prose-strong:font-bold">
-          <MDXRemote source={cleanContent} components={mdxComponents} />
+          <MDXRemote
+            source={cleanContent}
+            components={mdxComponents}
+            // El contenido viene de la base de datos: nunca se ejecuta JavaScript.
+            options={{ blockJS: true, blockDangerousJS: true }}
+          />
         </div>
 
         {/* Artículos relacionados */}

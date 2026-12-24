@@ -9,10 +9,10 @@ export const metadata: Metadata = {
     title: "Videos Educativos sobre Probióticos",
     description: "Aprende sobre probióticos con nuestros videos educativos breves y fáciles de entender.",
     type: "website",
-    url: "https://www.probioticos.info/blog/videos",
+    url: "https://probioticosparatodos.com/blog/videos",
   },
   alternates: {
-    canonical: "https://www.probioticos.info/blog/videos",
+    canonical: "https://probioticosparatodos.com/blog/videos",
   },
 };
 

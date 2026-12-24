@@ -45,5 +45,5 @@ export default function SafeImage({
     imageProps.height = height;
   }
 
-  return <Image {...(imageProps as ImageProps)} alt={alt || ''} />;
+  return <Image {...(imageProps as unknown as ImageProps)} alt={alt || ''} />;
 }

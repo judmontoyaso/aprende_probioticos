@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   poweredByHeader: false,
   async headers() {
     return [
@@ -26,8 +24,13 @@ const nextConfig: NextConfig = {
             value: 'SAMEORIGIN'
           },
           {
-            key: 'X-XSS-Protection',
-            value: '1; mode=block'
+            // Sin script-src: AdSense y Analytics cargan scripts de dominios cambiantes.
+            key: 'Content-Security-Policy',
+            value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'"
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=()'
           },
           {
             key: 'Referrer-Policy',

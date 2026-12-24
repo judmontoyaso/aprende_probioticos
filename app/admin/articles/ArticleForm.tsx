@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { Article } from '@/lib/supabase/types';
-import { supabase } from '@/lib/supabase/client';
+import { getAdminClient } from '@/lib/supabase/browser';
+import { revalidate } from '../auth';
 import ImageUploader from './ImageUploader';
 
 interface ArticleFormProps {
@@ -67,13 +68,13 @@ export default function ArticleForm({ article, onSave, onCancel }: ArticleFormPr
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    const supabase = getAdminClient();
 
     try {
       let finalImageUrl = formData.image_url;
 
       // Si hay un archivo seleccionado, subirlo primero a Supabase
       if (selectedImageFile && selectedImageFileName) {
-        console.log('📤 Subiendo imagen a Supabase con nombre:', selectedImageFileName);
         const filePath = `blog/${selectedImageFileName}`; // Usar el nombre personalizado
 
         const { error: uploadError } = await supabase.storage
@@ -90,7 +91,6 @@ export default function ArticleForm({ article, onSave, onCancel }: ArticleFormPr
           .from('article-images')
           .getPublicUrl(filePath);
 
-        console.log('✅ Imagen subida correctamente:', publicUrl);
         finalImageUrl = publicUrl;
       }
 
@@ -144,18 +144,15 @@ export default function ArticleForm({ article, onSave, onCancel }: ArticleFormPr
         use_template: formData.use_template,
       };
 
-      console.log('💾 Datos del artículo a guardar:', articleData);
 
       if (article) {
         // Update existing
-        console.log('📝 Actualizando artículo existente:', article.slug);
         const { data: updatedData, error } = await supabase
           .from('articles')
           .update(articleData as never)
           .eq('slug', article.slug)
           .select();
 
-        console.log('📊 Resultado del UPDATE:', { data: updatedData, error });
 
         if (error) {
           console.error('❌ Error al actualizar:', error);
@@ -169,19 +166,10 @@ export default function ArticleForm({ article, onSave, onCancel }: ArticleFormPr
           throw new Error('No rows updated');
         }
 
-        console.log('✅ Artículo actualizado exitosamente');
         
         // Revalidar la página del artículo en producción
         try {
-          await fetch('/api/revalidate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              path: `/blog/${articleData.slug}`,
-              secret: process.env.NEXT_PUBLIC_REVALIDATE_SECRET || 'dev-secret-change-in-production'
-            })
-          });
-          console.log('🔄 Página revalidada en caché');
+          await revalidate(`/blog/${articleData.slug}`);
         } catch (revalidateError) {
           console.warn('⚠️ Error al revalidar (no crítico):', revalidateError);
         }
@@ -189,7 +177,6 @@ export default function ArticleForm({ article, onSave, onCancel }: ArticleFormPr
         alert('✅ Artículo actualizado exitosamente');
       } else {
         // Create new
-        console.log('📝 Creando nuevo artículo');
         const { data: newData, error } = await supabase
           .from('articles')
           .insert([articleData as never])
@@ -207,19 +194,10 @@ export default function ArticleForm({ article, onSave, onCancel }: ArticleFormPr
           throw new Error('Article not created');
         }
 
-        console.log('✅ Artículo creado exitosamente:', newData);
         
         // Revalidar la página del artículo y el listado del blog
         try {
-          await fetch('/api/revalidate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              path: `/blog/${articleData.slug}`,
-              secret: process.env.NEXT_PUBLIC_REVALIDATE_SECRET || 'dev-secret-change-in-production'
-            })
-          });
-          console.log('🔄 Página revalidada en caché');
+          await revalidate(`/blog/${articleData.slug}`);
         } catch (revalidateError) {
           console.warn('⚠️ Error al revalidar (no crítico):', revalidateError);
         }

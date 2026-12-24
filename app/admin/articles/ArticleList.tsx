@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { Article } from '@/lib/supabase/types';
-import { supabase } from '@/lib/supabase/client';
+import { getAdminClient } from '@/lib/supabase/browser';
+import { revalidate } from '../auth';
 
 interface ArticleListProps {
   articles: Article[];
@@ -21,12 +22,16 @@ export default function ArticleList({ articles, onEdit, onDelete }: ArticleListP
     try {
       setDeleting(article.slug);
       
-      const { error } = await supabase
+      // Con RLS, borrar sin permiso no da error: devuelve cero filas.
+      const { data, error } = await getAdminClient()
         .from('articles')
         .delete()
-        .eq('slug', article.slug);
+        .eq('slug', article.slug)
+        .select('slug');
 
       if (error) throw error;
+      if (!data?.length) throw new Error('No se eliminó ninguna fila');
+      await revalidate(`/blog/${article.slug}`).catch(console.warn);
 
       alert('Artículo eliminado exitosamente');
       onDelete();
