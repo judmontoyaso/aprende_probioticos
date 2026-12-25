@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
+import { imageSrc } from '@/lib/site';
 
 interface ImageUploaderProps {
   currentImage: string;
@@ -10,32 +11,13 @@ interface ImageUploaderProps {
 }
 
 export default function ImageUploader({ currentImage, onFileSelect }: ImageUploaderProps) {
-  const [preview, setPreview] = useState(currentImage);
+  const [localPreview, setLocalPreview] = useState('');
+  const preview = localPreview || imageSrc(currentImage);
   const [imageNameInput, setImageNameInput] = useState('');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [imageError, setImageError] = useState(false);
+  const [failedImage, setFailedImage] = useState('');
+  const imageError = preview !== '' && failedImage === preview;
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  // Actualizar preview cuando cambia currentImage
-  useEffect(() => {
-    if (currentImage && currentImage.trim() !== '') {
-      setPreview(currentImage);
-      setImageError(false); // Reset error cuando cambia la imagen
-      // Extraer nombre de archivo de la URL completa
-      if (currentImage.startsWith('/images/')) {
-        setImageNameInput(currentImage.replace('/images/', ''));
-      } else if (currentImage.includes('supabase.co')) {
-        // Mantener URL completa de Supabase
-        setImageNameInput('');
-      } else {
-        setImageNameInput('');
-      }
-    } else {
-      setPreview('');
-      setImageNameInput('');
-      setImageError(false);
-    }
-  }, [currentImage]);
 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -56,7 +38,7 @@ export default function ImageUploader({ currentImage, onFileSelect }: ImageUploa
     // Crear preview local usando FileReader
     const reader = new FileReader();
     reader.onloadend = () => {
-      setPreview(reader.result as string);
+      setLocalPreview(reader.result as string);
     };
     reader.readAsDataURL(file);
 
@@ -108,7 +90,7 @@ export default function ImageUploader({ currentImage, onFileSelect }: ImageUploa
               unoptimized={preview.startsWith('data:')} // Solo para previews base64 locales
               onError={() => {
                 console.error('❌ Error cargando imagen:', preview);
-                setImageError(true);
+                setFailedImage(preview);
               }}
             />
           </div>

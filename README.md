@@ -1,87 +1,42 @@
-# ProbióticosCiencia - Sitio Web de Nicho sobre Probióticos
+# Probióticos Para Todos
 
-Este es un sitio web informativo sobre probióticos, creado con Next.js, TypeScript y Tailwind CSS. La página está diseñada para proporcionar información científica sobre probióticos y monetizar a través de anuncios.
+Sitio sobre fermentación casera y probióticos: recetas, planificador de lotes, guías, blog y directorio de tiendas.
+Next.js (App Router), Tailwind CSS y Supabase, desplegado en Vercel.
 
-## Características
+## Desarrollo
 
-- **Diseño Responsive**: Totalmente adaptable a dispositivos móviles, tablets y escritorio
-- **Diseño Moderno**: Interfaz limpia y atractiva con estilo profesional
-- **Optimizado para SEO**: Metadatos y estructura adecuada para mejorar el posicionamiento
-- **Monetización**: Espacios preparados para anuncios en ubicaciones estratégicas
-- **Información Científica**: Contenido basado en investigaciones y estudios actualizados
-
-## Requisitos
-
-- Node.js 16.x o superior
-- npm o yarn
-
-## Instalación
-
-1. Clona este repositorio:
-```
-git clone <URL-del-repositorio>
-```
-
-2. Instala las dependencias:
-```
+```bash
 npm install
-# o
-yarn install
-```
-
-3. Ejecuta el servidor de desarrollo:
-```
 npm run dev
-# o
-yarn dev
 ```
 
-4. Abre [http://localhost:3000](http://localhost:3000) en tu navegador para ver el sitio.
+Comprobaciones antes de subir cambios: `npm run lint`, `npx tsc --noEmit` y `npm run build`.
 
-## Estructura del Proyecto
+### Variables de entorno
 
-- `/app`: Contiene las páginas y componentes de la aplicación
-- `/app/components`: Componentes reutilizables (Navbar, Footer, AdBanner)
-- `/public`: Archivos estáticos como imágenes
+| Variable | Para qué |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto de Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clave pública de Supabase |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Envío del formulario de contacto |
+| `CONTACT_TO` | Correo que recibe los mensajes (opcional) |
 
-## Imágenes
+## Dónde está cada cosa
 
-El sitio requiere algunas imágenes para funcionar correctamente. Debes añadir las siguientes imágenes:
+| Quiero cambiar… | Archivo |
+| --- | --- |
+| Una guía o página legal | `content/guias/*.md` |
+| Un artículo fijo del blog | `content/blog/*.md` |
+| Los demás artículos | `/admin` (se guardan en Supabase; formato en `docs/escribir-articulos.md`) |
+| Una receta | `app/recetas/data.ts` |
+| Cantidades y tiempos del planificador | `lib/planner.ts` |
+| Tiendas | `app/donde-comprar/data.ts` |
+| Material y enlaces de afiliación | `lib/equipment.ts` |
+| Colores y tipografía | `app/globals.css` |
 
-1. `/public/images/probiotics-hero.png` - Imagen principal para la página de inicio
-2. Otras imágenes ilustrativas sobre probióticos y salud intestinal según sea necesario
+Las imágenes van en `public/images` en WebP. Las rutas antiguas `.png` redirigen solas.
 
-Puedes usar imágenes libres de derechos de sitios como Unsplash, Pexels o crear tus propias ilustraciones.
+## Administración
 
-## Monetización
-
-El sitio incluye componentes `AdBanner` en diferentes posiciones estratégicas:
-- Parte superior de cada página
-- Barra lateral
-- Parte inferior de cada página
-
-Para implementar anuncios reales, debes reemplazar el contenido del componente `AdBanner.tsx` con el código proporcionado por tu red de publicidad (Google AdSense, Mediavine, etc.).
-
-## Despliegue
-
-Para construir la versión de producción:
-
-```
-npm run build
-# o
-yarn build
-```
-
-Luego puedes desplegar el sitio en plataformas como Vercel, Netlify o cualquier servicio que soporte aplicaciones Next.js.
-
-## Personalización
-
-Puedes personalizar varios aspectos del sitio:
-
-- Colores: Modifica los colores en los archivos CSS o clases de Tailwind
-- Contenido: Actualiza el texto en los archivos de página
-- Estructura: Añade o modifica componentes según sea necesario
-
-## Licencia
-
-Este proyecto está bajo la licencia MIT. Consulta el archivo LICENSE para más detalles.
+El acceso a `/admin` usa Supabase Auth con el rol `admin`. La preparación está explicada en la cabecera de
+`supabase/security.sql`, que además deja la base de datos cerrada a escrituras públicas.

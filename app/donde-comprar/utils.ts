@@ -1,20 +1,34 @@
-export const slugify = (text: string) => {
-  return text
-    .toString()
-    .toLowerCase()
-    .normalize('NFD') // Separa los acentos de las letras
-    .replace(/[\u0300-\u036f]/g, '') // Elimina los acentos
-    .replace(/\s+/g, '-'); // Reemplaza espacios con guiones
-};
+import { slugify } from '@/lib/site';
+import { tiendasData, type Tienda } from './data';
 
-import { tiendasData } from './data';
+export interface City {
+  name: string;
+  slug: string;
+  stores: Tienda[];
+}
 
-export const getCountryNameFromSlug = (slug: string) => {
-    const tienda = tiendasData.find(t => slugify(t.pais) === slug);
-    return tienda ? tienda.pais : slug;
-};
+export interface Country {
+  name: string;
+  slug: string;
+  cities: City[];
+  stores: Tienda[];
+}
 
-export const getCityNameFromSlug = (slug: string, countrySlug: string) => {
-    const tienda = tiendasData.find(t => slugify(t.pais) === countrySlug && slugify(t.ciudad) === slug);
-    return tienda ? tienda.ciudad : slug;
-};
+function groupBy<T>(items: T[], key: (item: T) => string): Map<string, T[]> {
+  const groups = new Map<string, T[]>();
+  for (const item of items) groups.set(key(item), [...(groups.get(key(item)) ?? []), item]);
+  return groups;
+}
+
+export const COUNTRIES: Country[] = [...groupBy(tiendasData, (t) => t.pais)].map(([name, stores]) => ({
+  name,
+  slug: slugify(name),
+  stores,
+  cities: [...groupBy(stores, (t) => t.ciudad)].map(([city, list]) => ({
+    name: city,
+    slug: slugify(city),
+    stores: list,
+  })),
+}));
+
+export const getCountry = (slug: string) => COUNTRIES.find((c) => c.slug === slug);

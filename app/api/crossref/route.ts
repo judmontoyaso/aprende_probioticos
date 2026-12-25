@@ -1,92 +1,76 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { SITE } from '@/lib/site';
 
+export interface Study {
+  doi: string;
+  title: string;
+  authors: string;
+  year: number | null;
+  journal: string;
+  abstract: string;
+}
+
+interface CrossRefItem {
+  DOI: string;
+  title?: string[];
+  author?: { given?: string; family?: string }[];
+  published?: { 'date-parts'?: number[][] };
+  'container-title'?: string[];
+  abstract?: string;
+}
+
+/** Los resúmenes llegan de editoriales externas con etiquetas JATS/HTML: se devuelven como texto. */
+function toPlainText(markup: string): string {
+  return markup
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Busca artículos de revista en CrossRef sobre el tema pedido y probióticos. */
 export async function GET(request: NextRequest) {
-  const searchParams = request.nextUrl.searchParams;
-  const query = searchParams.get('query');
-  const rows = '20'; // Obtener más resultados para poder randomizar
-
+  const query = request.nextUrl.searchParams.get('query')?.trim().slice(0, 200);
   if (!query) {
-    return NextResponse.json({ error: 'Query parameter is required' }, { status: 400 });
+    return NextResponse.json({ error: 'Falta el término de búsqueda' }, { status: 400 });
   }
 
+  const params = new URLSearchParams({
+    'query.bibliographic': `${query} probiotic`,
+    filter: 'type:journal-article',
+    rows: '10',
+    select: 'DOI,title,author,published,container-title,abstract',
+  });
+
   try {
-    // Construir búsqueda enfocada en probióticos
-    const probioticTerms = [
-      'probiotic', 'probiotics', 'probiótico', 'probióticos',
-      'lactobacillus', 'bifidobacterium', 'saccharomyces',
-      'microbiota', 'gut health', 'intestinal', 'fermented'
-    ];
-    
-    // Agregar términos de probióticos a la búsqueda
-    const enhancedQuery = `${query} AND (${probioticTerms.join(' OR ')})`;
-
-    // Offset aleatorio para obtener diferentes resultados
-    const randomOffset = Math.floor(Math.random() * 50);
-    
-    // Llamar a la API de CrossRef
-    const crossrefUrl = `https://api.crossref.org/works?query=${encodeURIComponent(enhancedQuery)}&rows=${rows}&offset=${randomOffset}&select=DOI,title,author,published,container-title,abstract,subject,type`;
-    
-    const response = await fetch(crossrefUrl, {
-      headers: {
-        'User-Agent': 'ProbioticosParaTodos/1.0 (https://probioticosparatodos.com; mailto:contacto@probioticosparatodos.com)'
-      }
+    const response = await fetch(`https://api.crossref.org/works?${params}`, {
+      headers: { 'User-Agent': `ProbioticosParaTodos/2.0 (${SITE.url}; mailto:${SITE.email})` },
+      signal: AbortSignal.timeout(9000),
+      next: { revalidate: 86400 },
     });
+    if (!response.ok) throw new Error(`CrossRef respondió ${response.status}`);
+    const data: { message: { items: CrossRefItem[] } } = await response.json();
 
-    if (!response.ok) {
-      throw new Error('CrossRef API request failed');
-    }
-
-    const data = await response.json();
-
-    interface CrossRefAuthor {
-      given?: string;
-      family?: string;
-    }
-
-    interface CrossRefItem {
-      DOI: string;
-      title: string | string[];
-      author?: CrossRefAuthor[];
-      published?: {
-        'date-parts'?: number[][];
-      };
-      'container-title'?: string | string[];
-      abstract?: string;
-      subject?: string[];
-      type?: string;
-    }
-
-    // Filtrar y formatear resultados
-    const formattedResults = data.message.items.map((item: CrossRefItem) => ({
-      doi: item.DOI,
-      title: Array.isArray(item.title) ? item.title[0] : item.title,
-      authors: item.author?.slice(0, 3).map((a: CrossRefAuthor) => 
-        `${a.given || ''} ${a.family || ''}`.trim()
-      ).filter(Boolean) || [],
-      year: item.published?.['date-parts']?.[0]?.[0] || 'N/A',
-      journal: Array.isArray(item['container-title']) 
-        ? item['container-title'][0] 
-        : item['container-title'] || 'Unknown',
-      abstract: item.abstract || '',
-      subjects: item.subject || [],
-      type: item.type || 'article'
-    }));
-
-    // Seleccionar uno aleatorio de los resultados
-    const randomIndex = Math.floor(Math.random() * formattedResults.length);
-    const randomArticle = formattedResults[randomIndex];
-
-    return NextResponse.json({
-      article: randomArticle,
-      total: data.message['total-results'],
-      query: enhancedQuery
-    });
-
+    const studies: Study[] = data.message.items
+      .filter((item) => item.title?.[0])
+      .map((item) => {
+        const authors = (item.author ?? []).map((a) => `${a.given ?? ''} ${a.family ?? ''}`.trim()).filter(Boolean);
+        return {
+          doi: item.DOI,
+          title: toPlainText(item.title![0]),
+          authors: authors.length > 3 ? `${authors.slice(0, 3).join(', ')} y otros` : authors.join(', '),
+          year: item.published?.['date-parts']?.[0]?.[0] ?? null,
+          journal: toPlainText(item['container-title']?.[0] ?? ''),
+          abstract: toPlainText(item.abstract ?? '').slice(0, 1200),
+        };
+      });
+    return NextResponse.json({ studies });
   } catch (error) {
-    console.error('CrossRef API error:', error);
-    return NextResponse.json(
-      { error: 'Failed to fetch research articles' },
-      { status: 500 }
-    );
+    console.error('Error de CrossRef:', error);
+    return NextResponse.json({ error: 'No se pudo consultar CrossRef' }, { status: 502 });
   }
 }

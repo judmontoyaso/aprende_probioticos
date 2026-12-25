@@ -55,7 +55,7 @@ export const tiposData: TiposData = {
     titulo: 'Lactobacillus: Lo que deberías saber',
     descripcion: 'Descubre los beneficios y aplicaciones de las bacterias Lactobacillus, uno de los géneros probióticos más estudiados y utilizados.',
     imagenPrincipal: {
-      src: '/images/lactobacillus.png',
+      src: '/images/lactobacillus.webp',
       alt: 'Bacterias Lactobacillus - género probiótico versátil'
     },
     fechaPublicacion: '2024-05-10T00:00:00+00:00',
@@ -149,7 +149,7 @@ export const tiposData: TiposData = {
         nombre: 'Yogur',
         descripcion: 'El alimento fermentado más conocido que contiene Lactobacillus. El yogur tradicional contiene L. bulgaricus junto con Streptococcus thermophilus.',
         imagen: {
-          src: '/images/yogurt_photo.png',
+          src: '/images/yogurt_photo.webp',
           alt: 'Yogur natural con cultivos vivos'
         }
       },
@@ -157,7 +157,7 @@ export const tiposData: TiposData = {
         nombre: 'Kéfir',
         descripcion: 'Bebida fermentada que contiene múltiples especies de Lactobacillus, junto con levaduras y otras bacterias beneficiosas.',
         imagen: {
-          src: '/images/kefir_photo.png',
+          src: '/images/kefir_photo.webp',
           alt: 'Kéfir de leche con granos probióticos'
         }
       },
@@ -165,7 +165,7 @@ export const tiposData: TiposData = {
         nombre: 'Chucrut',
         descripcion: 'Col fermentada que contiene L. plantarum y otras especies de Lactobacillus, junto con nutrientes y compuestos bioactivos.',
         imagen: {
-          src: '/images/chucrut _photo.png',
+          src: '/images/chucrut _photo.webp',
           alt: 'Chucrut casero fermentado'
         }
       }
@@ -207,7 +207,7 @@ export const tiposData: TiposData = {
     titulo: 'Bifidobacterium: El Guardián del Colon',
     descripcion: 'Explora las bacterias Bifidobacterium, esenciales para la salud intestinal y el desarrollo del microbioma desde la infancia.',
     imagenPrincipal: {
-      src: '/images/bifido.png',
+      src: '/images/bifido.webp',
       alt: 'Bacterias Bifidobacterium - probióticos para el colon'
     },
     fechaPublicacion: '2024-05-15T00:00:00+00:00',
@@ -313,7 +313,7 @@ export const tiposData: TiposData = {
         nombre: 'Yogur natural',
         descripcion: 'Fuente tradicional de bifidobacterias, especialmente cuando está marcado como contiene "cultivos vivos y activos".',
         imagen: {
-          src: '/images/yogurt_photo.png',
+          src: '/images/yogurt_photo.webp',
           alt: 'Yogur natural con cultivos probióticos activos'
         }
       },
@@ -321,7 +321,7 @@ export const tiposData: TiposData = {
         nombre: 'Kéfir',
         descripcion: 'Bebida fermentada rica en diversas cepas de bifidobacterias y otros probióticos beneficiosos.',
         imagen: {
-          src: '/images/kefir_photo.png',
+          src: '/images/kefir_photo.webp',
           alt: 'Kéfir casero fuente natural de probióticos'
         }
       },
@@ -329,7 +329,7 @@ export const tiposData: TiposData = {
         nombre: 'Productos lácteos fermentados',
         descripcion: 'Quesos madurados, leches fermentadas y otros productos lácteos tradicionales pueden contener bifidobacterias naturales.',
         imagen: {
-          src: '/images/quesos.png',
+          src: '/images/quesos.webp',
           alt: 'Quesos fermentados ricos en probióticos naturales'
         }
       }
@@ -405,7 +405,7 @@ export const tiposData: TiposData = {
     titulo: 'Saccharomyces boulardii: La Levadura Probiótica Más Estudiada',
     descripcion: 'Descubre todo sobre Saccharomyces boulardii, la única levadura probiótica resistente a antibióticos, ideal para diarrea, síndrome del intestino irritable y recuperación digestiva.',
     imagenPrincipal: {
-      src: '/images/saccaromices_hero.png',
+      src: '/images/saccaromices_hero.webp',
       alt: 'Saccharomyces boulardii - levadura probiótica única resistente a antibióticos'
     },
     fechaPublicacion: '2024-05-20T00:00:00+00:00',
@@ -533,7 +533,7 @@ export const tiposData: TiposData = {
         nombre: 'Té de Kombucha fermentado',
         descripcion: 'Algunas variedades de kombucha contienen S. boulardii como parte de su SCOBY (cultivo simbiótico), aunque en concentraciones variables.',
         imagen: {
-          src: '/images/kombucha.png',
+          src: '/images/kombucha.webp',
           alt: 'Té de kombucha fermentado con cultivos probióticos'
         }
       },
@@ -541,7 +541,7 @@ export const tiposData: TiposData = {
         nombre: 'Fruta del litchi fermentada',
         descripcion: 'S. boulardii fue originalmente aislada de la piel de frutos de litchi fermentados en el sudeste asiático, donde se utilizaba tradicionalmente.',
         imagen: {
-          src: '/images/kynche.png',
+          src: '/images/kynche.webp',
           alt: 'Fruta de litchi fermentada, fuente original de S. boulardii'
         }
       },
@@ -549,7 +549,7 @@ export const tiposData: TiposData = {
         nombre: 'Té de mangostán fermentado',
         descripcion: 'Bebida tradicional del sudeste asiático donde S. boulardii puede encontrarse naturalmente durante la fermentación de esta fruta tropical.',
         imagen: {
-          src: '/images/mangostino.png',
+          src: '/images/mangostino.webp',
           alt: 'Té de mangostán fermentado con levaduras probióticas'
         }
       }

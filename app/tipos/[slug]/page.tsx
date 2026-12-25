@@ -1,184 +1,89 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import TipoProbioticosTemplate from '../../templates/TipoProbioticosTemplate';
-import { tiposData, tipoSlugs, type TipoData } from '../data';
+import AdSlot from '../../ui/AdSlot';
+import Faq from '../../ui/Faq';
+import PageHead from '../../ui/PageHead';
+import Studies from '../../ui/Studies';
+import { tiposData, tipoSlugs } from '../data';
 
-// Generar parámetros estáticos para todas las páginas de tipos
-export async function generateStaticParams() {
-  return tipoSlugs.map((slug) => ({
-    slug: slug,
-  }));
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return tipoSlugs.map((slug) => ({ slug }));
 }
 
-// Función para obtener datos del tipo
-function getTipoData(slug: string): TipoData | null {
-  return tiposData[slug] || null;
-}
+type Props = { params: Promise<{ slug: string }> };
 
-// Generar metadata dinámicamente para SEO
-export async function generateMetadata({ 
-  params 
-}: { 
-  params: Promise<{ slug: string }> 
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const tipoData = getTipoData(slug);
-  
-  if (!tipoData) {
-    return {
-      title: 'Tipo de Probiótico No Encontrado | Probióticos Para Todos',
-      description: 'La página que buscas no existe o ha sido movida.',
-    };
-  }
-
-  const baseUrl = 'https://www.probioticosparatodos.com';
-  const currentUrl = `${baseUrl}/tipos/${slug}`;
-  const imageUrl = `${baseUrl}${tipoData.imagenPrincipal.src}`;
-
-  // Generar keywords específicas basadas en el contenido
-  const keywords = generateKeywords(tipoData, slug);
-  
-  // Generar título optimizado para SEO
-  const seoTitle = generateSEOTitle(tipoData.titulo, slug);
-  
-  // Generar descripción optimizada
-  const seoDescription = generateSEODescription(tipoData.descripcion, tipoData.beneficios);
-
+  const t = tiposData[slug];
+  if (!t) return {};
   return {
-    title: seoTitle,
-    description: seoDescription,
-    keywords: keywords,
-    authors: [{ name: 'Probióticos Para Todos' }],
-    creator: 'Probióticos Para Todos',
-    publisher: 'Probióticos Para Todos',
-    formatDetection: {
-      email: false,
-      address: false,
-      telephone: false,
-    },
-    metadataBase: new URL(baseUrl),
-    alternates: {
-      canonical: currentUrl,
-    },
-    openGraph: {
-      title: seoTitle,
-      description: seoDescription,
-      url: currentUrl,
-      siteName: 'Probióticos Para Todos',
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: tipoData.imagenPrincipal.alt,
-        },
-      ],
-      locale: 'es_ES',
-      type: 'article',
-      publishedTime: tipoData.fechaPublicacion,
-      modifiedTime: '2025-09-04T00:00:00.000Z',
-      section: 'Tipos de Probióticos',
-      tags: keywords.split(', '),
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: seoTitle,
-      description: seoDescription,
-      images: [imageUrl],
-      creator: '@probioticosparatodos',
-      site: '@probioticosparatodos',
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-    verification: {
-      google: 'YOUR_GOOGLE_VERIFICATION_CODE',
-    },
-    category: 'Health',
+    title: t.titulo,
+    description: t.descripcion,
+    alternates: { canonical: `/tipos/${slug}` },
+    openGraph: { images: [t.imagenPrincipal.src] },
   };
 }
 
-// Función para generar keywords específicas
-function generateKeywords(tipoData: TipoData, slug: string): string {
-  const baseKeywords = [
-    slug.replace(/-/g, ' '),
-    'probióticos',
-    'microbiota intestinal',
-    'salud digestiva',
-    'bacterias beneficiosas',
-    'suplementos probióticos',
-  ];
-
-  // Agregar keywords específicas según el tipo
-  if (slug === 'saccharomyces-boulardii') {
-    baseKeywords.push(
-      'levadura probiótica',
-      'resistente antibióticos',
-      'diarrea asociada antibióticos',
-      'diarrea del viajero',
-      'S. boulardii',
-      'CNCM I-745',
-      'probiótico durante antibióticos',
-      'levadura no patógena',
-      'Clostridium difficile',
-      'síndrome intestino irritable',
-      'barrera intestinal',
-      'antifúngico natural'
-    );
-  }
-
-  // Agregar beneficios como keywords
-  tipoData.beneficios.forEach(beneficio => {
-    baseKeywords.push(beneficio.titulo.toLowerCase());
-  });
-
-  // Agregar cepas como keywords
-  tipoData.cepasPopulares.forEach(cepa => {
-    baseKeywords.push(cepa.nombre.toLowerCase());
-  });
-
-  return baseKeywords.slice(0, 15).join(', ');
+export default async function TypePage({ params }: Props) {
+  const t = tiposData[(await params).slug];
+  if (!t) notFound();
+  return (
+    <>
+      <PageHead
+        title={t.titulo}
+        intro={t.descripcion}
+        crumbs={[{ href: '/guias', label: 'Guías' }, { href: '/tipos', label: 'Tipos' }]}
+      />
+      <div className="wrap py-12">
+        <div className="grid items-start gap-x-14 gap-y-8 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+          {/* Texto propio de app/tipos/data.ts, no de visitantes */}
+          <div className="prose" dangerouslySetInnerHTML={{ __html: t.introduccion }} />
+          <Image src={t.imagenPrincipal.src} alt={t.imagenPrincipal.alt} width={900} height={700} preload sizes="(max-width: 768px) 92vw, 416px" className="h-auto w-full rounded-lg" />
+        </div>
+        <div className="prose mt-14 max-w-[70ch]">
+          <h2>Características</h2>
+          {t.caracteristicas.map((c) => <p key={c.titulo}><strong>{c.titulo}.</strong> {c.descripcion}</p>)}
+          <h2>Para qué se ha estudiado</h2>
+          {t.beneficios.map((b) => <p key={b.titulo}><strong>{b.titulo}.</strong> {b.descripcion}</p>)}
+        </div>
+        <section className="mt-14">
+          <h2 className="text-[clamp(1.6rem,3vw,2.1rem)]">Cepas y especies</h2>
+          <div className="mt-6 grid gap-x-12 md:grid-cols-2">
+            {t.cepasPopulares.map((c) => (
+              <div key={c.nombre} className="border-t border-linea py-6">
+                <h3 className="text-xl">{c.nombre}</h3>
+                <p className="mt-2">{c.descripcion}</p>
+                <ul className="mt-3 list-disc space-y-1 pl-5 marker:text-lombarda-claro">
+                  {c.beneficios.map((b) => <li key={b}>{b}</li>)}
+                </ul>
+                {c.condiciones && <p className="mt-3 text-gris">Estudiada en: {c.condiciones.join(', ')}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+        {t.alimentosNaturales && (
+          <section className="mt-14">
+            <h2 className="text-[clamp(1.6rem,3vw,2.1rem)]">Dónde se encuentra</h2>
+            <div className="mt-6 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {t.alimentosNaturales.map((a) => (
+                <div key={a.nombre} className="min-w-0">
+                  {a.imagen && <Image src={a.imagen.src} alt={a.imagen.alt} width={640} height={480} sizes="(max-width: 640px) 92vw, 400px" className="mb-4 aspect-[4/3] h-auto w-full rounded-lg object-cover" />}
+                  <h3 className="text-xl">{a.nombre}</h3>
+                  <p className="mt-1">{a.descripcion}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+        <AdSlot />
+        <div className="mt-14 space-y-14">
+          <Studies items={t.estudiosRelevantes} />
+          <Faq items={t.faq} />
+        </div>
+      </div>
+    </>
+  );
 }
-
-// Función para generar título SEO optimizado
-function generateSEOTitle(titulo: string, slug: string): string {
-  if (slug === 'saccharomyces-boulardii') {
-    return 'Saccharomyces boulardii: Levadura Probiótica Resistente a Antibióticos | Guía Completa 2024';
-  }
-  
-  return `${titulo} | Guía Completa 2024 | Probióticos Para Todos`;
-}
-
-// Función para generar descripción SEO optimizada
-function generateSEODescription(descripcionBase: string, beneficios: { titulo: string; descripcion: string }[]): string {
-  if (descripcionBase.includes('Saccharomyces boulardii')) {
-    return 'Guía completa de Saccharomyces boulardii: la única levadura probiótica resistente a antibióticos. Beneficios científicamente probados para diarrea, SII y salud intestinal. Dosificación, estudios y FAQ.';
-  }
-  
-  // Combinar descripción base con principales beneficios
-  const principalesBeneficios = beneficios.slice(0, 2).map(b => b.titulo.toLowerCase()).join(', ');
-  return `${descripcionBase} Beneficios incluyen ${principalesBeneficios}. Guía basada en evidencia científica.`.substring(0, 155) + '...';
-}
-
-export default async function TipoPage({ 
-  params 
-}: { 
-  params: Promise<{ slug: string }> 
-}) {
-  const { slug } = await params;
-  const tipoData = getTipoData(slug);
-
-  if (!tipoData) {
-    notFound();
-  }
-
-  return <TipoProbioticosTemplate {...tipoData} />;
-} 

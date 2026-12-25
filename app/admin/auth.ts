@@ -1,22 +1,51 @@
 'use client';
 
-const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'admin123'; // Cambiar en producción
+import type { User } from '@supabase/supabase-js';
+import { getAdminClient } from '@/lib/supabase/browser';
 
-export function isAuthenticated(): boolean {
-  if (typeof window === 'undefined') return false;
-  
-  const authenticated = sessionStorage.getItem('admin_authenticated');
-  return authenticated === 'true';
+/**
+ * El rol vive en `app_metadata`, que solo se puede cambiar desde el servidor de
+ * Supabase. Esta comprobación es solo para la interfaz: quien protege los datos
+ * son las políticas RLS (ver supabase/security.sql).
+ */
+export function isAdmin(user: User | null | undefined): boolean {
+  return user?.app_metadata?.role === 'admin';
 }
 
-export function login(password: string): boolean {
-  if (password === ADMIN_PASSWORD) {
-    sessionStorage.setItem('admin_authenticated', 'true');
-    return true;
+export async function getAdminUser(): Promise<User | null> {
+  const { data } = await getAdminClient().auth.getUser();
+  return isAdmin(data.user) ? data.user : null;
+}
+
+export async function login(email: string, password: string): Promise<string | null> {
+  const auth = getAdminClient().auth;
+  const { data, error } = await auth.signInWithPassword({ email, password });
+  if (error) {
+    return error.status === 429
+      ? 'Demasiados intentos. Espera unos minutos.'
+      : 'Correo o contraseña incorrectos.';
   }
-  return false;
+  if (!isAdmin(data.user)) {
+    await auth.signOut();
+    return 'Esta cuenta no tiene permisos de administración.';
+  }
+  return null;
 }
 
-export function logout(): void {
-  sessionStorage.removeItem('admin_authenticated');
+export async function logout(): Promise<void> {
+  await getAdminClient().auth.signOut();
+}
+
+/** Pide al servidor que regenere una página ya publicada. */
+export async function revalidate(path: string): Promise<void> {
+  const { data } = await getAdminClient().auth.getSession();
+  const res = await fetch('/api/revalidate', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${data.session?.access_token ?? ''}`,
+    },
+    body: JSON.stringify({ path }),
+  });
+  if (!res.ok) throw new Error(`Revalidación rechazada (${res.status})`);
 }

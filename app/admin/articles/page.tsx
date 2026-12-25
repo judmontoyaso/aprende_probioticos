@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Article } from '@/lib/supabase/types';
-import { getAllArticlesAdmin } from '@/lib/supabase/articles';
+import { getAdminClient } from '@/lib/supabase/browser';
 import ArticleList from './ArticleList';
 import ArticleForm from './ArticleForm';
 
@@ -12,21 +12,26 @@ export default function AdminArticlesPage() {
   const [isCreating, setIsCreating] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadArticles();
-  }, []);
-
-  const loadArticles = async () => {
+  const loadArticles = useCallback(async () => {
     try {
-      setLoading(true);
-      const data = await getAllArticlesAdmin();
+      const { data, error } = await getAdminClient()
+        .from('articles')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (error) throw error;
       setArticles(data);
     } catch (error) {
       console.error('Error loading articles:', error);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    // Los estados cambian cuando responde Supabase, no durante el efecto.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadArticles();
+  }, [loadArticles]);
 
   const handleEdit = (article: Article) => {
     setSelectedArticle(article);
@@ -84,6 +89,7 @@ export default function AdminArticlesPage() {
           </div>
         ) : isCreating || selectedArticle ? (
           <ArticleForm
+            key={selectedArticle?.id ?? 'new'}
             article={selectedArticle}
             onSave={handleSave}
             onCancel={handleCancel}

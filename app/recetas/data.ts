@@ -54,10 +54,10 @@ interface RecetasData {
 
 export const recetasData: RecetasData = {
   'yogur-casero': {
-    titulo: 'Yogur Casero para Principiantes',
+    titulo: 'Yogur casero para empezar',
     descripcion: 'El método más fácil para hacer yogur casero usando yogur comercial como iniciador. Perfecto para comenzar tu aventura en alimentos fermentados.',
     imagenPrincipal: {
-      src: '/images/yogurt-recetas.png',
+      src: '/images/yogurt-recetas.webp',
       alt: 'Yogur casero para principiantes en recipiente de vidrio con frutas frescas'
     },
     fechaPublicacion: '2024-05-12T00:00:00+00:00',
@@ -93,7 +93,7 @@ export const recetasData: RecetasData = {
         paso: 'Esterilizar el recipiente',
         descripcion: 'Lava bien el recipiente hermético de vidrio de 1 litro y su tapa. Esterilízalo sumergiéndolo en agua hirviendo durante 5 minutos, o pasándolo por el lavavajillas en ciclo caliente. Déjalo secar boca abajo sobre un paño limpio.',
         imagen: {
-          src: '/images/frasco-esterilizado.png',
+          src: '/images/frasco-esterilizado.webp',
           alt: 'Recipiente hermético de vidrio siendo esterilizado'
         }
       },
@@ -101,7 +101,7 @@ export const recetasData: RecetasData = {
         paso: 'Calentar la leche',
         descripcion: 'Vierte la leche en una olla y caliéntala a fuego medio-bajo hasta alcanzar 85°C (185°F). Mantén esta temperatura durante 5-10 minutos, removiendo ocasionalmente. Este paso desnaturaliza las proteínas de la leche, lo que resultará en un yogur más espeso.',
         imagen: {
-          src: '/images/leche-en-estufa.png',
+          src: '/images/leche-en-estufa.webp',
           alt: 'Leche calentándose en una olla'
         }
       },
@@ -113,7 +113,7 @@ export const recetasData: RecetasData = {
         paso: 'Añadir el cultivo iniciador',
         descripcion: 'Una vez que la leche alcance la temperatura adecuada, añade las 2 cucharadas de yogur natural. Mezcla suavemente hasta que esté completamente incorporado.',
         imagen: {
-          src: '/images/cultivo-en-leche.png',
+          src: '/images/cultivo-en-leche.webp',
           alt: 'Añadiendo cultivo iniciador a la leche'
         }
       },
@@ -214,10 +214,10 @@ export const recetasData: RecetasData = {
   },
 
   'kefir-agua': {
-    titulo: 'Kéfir de Agua con Aguapanela',
+    titulo: 'Kéfir de agua con panela',
     descripcion: 'Bebida probiótica tradicional latinoamericana usando aguapanela como endulzante natural, rica en minerales y bacterias beneficiosas.',
     imagenPrincipal: {
-      src: '/images/kefir_recetas.png',
+      src: '/images/kefir_recetas.webp',
       alt: 'Kéfir de agua con aguapanela en botella de vidrio con limón'
     },
     fechaPublicacion: '2024-05-15T00:00:00+00:00',
@@ -274,7 +274,7 @@ export const recetasData: RecetasData = {
         paso: 'Preparar agua de panela',
         descripcion: 'Disuelve completamente la panela rallada en el agua filtrada a temperatura ambiente. Revuelve bien hasta que no queden grumos. La panela se disuelve más lentamente que el azúcar, así que ten paciencia. El agua debe quedar con un color dorado claro y sabor dulce suave.',
         imagen: {
-          src: '/images/aguapanela-kefir.png',
+          src: '/images/aguapanela-kefir.webp',
           alt: 'Disolviendo panela en agua para kéfir'
         }
       },
@@ -282,7 +282,7 @@ export const recetasData: RecetasData = {
         paso: 'Añadir gránulos y saborizantes',
         descripcion: 'Coloca los gránulos de kéfir en el frasco con el agua de panela. Añade el medio limón (exprímelo ligeramente), la rodaja de jengibre si la usas, y los higos secos o dátiles. Estos ingredientes aportan acidez natural y minerales que nutren los gránulos.',
         imagen: {
-          src: '/images/kefir-frasco.png',
+          src: '/images/kefir-frasco.webp',
           alt: 'Gránulos de kéfir de agua en agua de panela'
         }
       },
@@ -393,10 +393,10 @@ export const recetasData: RecetasData = {
   },
 
   'chucrut-casero': {
-    titulo: 'Chucrut Casero Tradicional',
+    titulo: 'Chucrut casero tradicional',
     descripcion: 'Repollo fermentado crujiente y ácido, rico en vitamina C y probióticos. Receta tradicional alemana fácil de preparar.',
     imagenPrincipal: {
-      src: '/images/churcrut-recetas.png',
+      src: '/images/churcrut-recetas.webp',
       alt: 'Chucrut casero en frasco de vidrio con repollo fresco'
     },
     fechaPublicacion: '2024-05-18T00:00:00+00:00',
@@ -445,7 +445,7 @@ export const recetasData: RecetasData = {
         paso: 'Preparar el repollo',
         descripcion: 'Retira las hojas exteriores del repollo y reserva 2-3 hojas enteras y limpias. Corta el repollo en cuartos, retira el corazón duro y córtalo en tiras finas de 2-3mm. La consistencia debe ser uniforme para una fermentación pareja.',
         imagen: {
-          src: '/images/chucrtu-cortar.png',
+          src: '/images/chucrtu-cortar.webp',
           alt: 'Repollo cortado en tiras finas para chucrut'
         }
       },
@@ -453,7 +453,7 @@ export const recetasData: RecetasData = {
         paso: 'Salar y masajear',
         descripcion: 'Coloca el repollo cortado en un tazón grande y espolvorea con sal. Masajea vigorosamente con las manos durante 5-10 minutos hasta que el repollo libere su jugo natural y se ablande considerablemente. Debe formar su propia salmuera.',
         imagen: {
-          src: '/images/chucrut-masajear.png',
+          src: '/images/chucrut-masajear.webp',
           alt: 'Masajeando repollo con sal para extraer jugos'
         }
       },
@@ -567,10 +567,10 @@ export const recetasData: RecetasData = {
   },
 
   'kombucha-casa': {
-    titulo: 'Kombucha Casera - Té Fermentado',
+    titulo: 'Kombucha casera',
     descripcion: 'Bebida probiótica efervescente hecha con té endulzado fermentado con SCOBY. Rica en probióticos y antioxidantes.',
     imagenPrincipal: {
-      src: '/images/kombucha-recetas.png',
+      src: '/images/kombucha-recetas.webp',
       alt: 'Kombucha casera en botella de vidrio con SCOBY flotando'
     },
     fechaPublicacion: '2024-05-20T00:00:00+00:00',
@@ -623,7 +623,7 @@ export const recetasData: RecetasData = {
         paso: 'Preparar té endulzado',
         descripcion: 'Hierve el agua y prepara un té fuerte con las bolsitas o té suelto durante 10-15 minutos. Disuelve completamente el azúcar mientras el té está caliente. Deja enfriar completamente a temperatura ambiente - el calor puede dañar el SCOBY.',
         imagen: {
-          src: '/images/azucar-kombucha.png',
+          src: '/images/azucar-kombucha.webp',
           alt: 'Preparando té endulzado para kombucha'
         }
       },
@@ -631,7 +631,7 @@ export const recetasData: RecetasData = {
         paso: 'Añadir SCOBY y líquido iniciador',
         descripcion: 'Con las manos limpias o pinzas no metálicas, coloca el SCOBY en el frasco con el té frío. Añade el líquido iniciador (kombucha sin pasteurizar). Este líquido ácido protege la nueva fermentación de bacterias dañinas.',
         imagen: {
-          src: '/images/scoby-kombucha.png',
+          src: '/images/scoby-kombucha.webp',
           alt: 'SCOBY flotando en té para kombucha'
         }
       },
@@ -741,10 +741,10 @@ export const recetasData: RecetasData = {
   },
 
   'miso-casero': {
-    titulo: 'Miso Casero - Pasta de Soya Fermentada',
+    titulo: 'Miso casero de soya',
     descripcion: 'Pasta tradicional japonesa rica en umami y probióticos. Proceso de fermentación largo pero gratificante.',
     imagenPrincipal: {
-      src: '/images/miso-recetas.png',
+      src: '/images/miso-recetas.webp',
       alt: 'Miso casero en recipiente de bambú con soya fermentada'
     },
     fechaPublicacion: '2024-05-22T00:00:00+00:00',
@@ -792,7 +792,7 @@ export const recetasData: RecetasData = {
         paso: 'Preparar la soya',
         descripcion: 'Remoja las soyas secas en abundante agua durante 12-24 horas. Deben triplicar su tamaño. Cocina en olla a presión durante 45 minutos o hierve durante 3-4 horas hasta que estén muy blandas - deben aplastarse fácilmente con los dedos.',
         imagen: {
-          src: '/images/soya-seca.png',
+          src: '/images/soya-seca.webp',
           alt: 'Soyas cocidas muy blandas para miso'
         }
       },
@@ -804,7 +804,7 @@ export const recetasData: RecetasData = {
         paso: 'Preparar mezcla de sal y koji',
         descripcion: 'Mezcla íntimamente el koji con la sal hasta que esté uniformemente distribuida. Esta mezcla se llama "shio-koji" y es fundamental para una fermentación exitosa.',
         imagen: {
-          src: '/images/koji-sal.png',
+          src: '/images/koji-sal.webp',
           alt: 'Koji mezclado con sal para miso'
         }
       },
@@ -919,10 +919,10 @@ export const recetasData: RecetasData = {
   },
 
   'yogur-cultivos-puros': {
-    titulo: 'Yogur Casero con Cultivos Profesionales',
+    titulo: 'Yogur con cultivo liofilizado',
     descripcion: 'Aprende a hacer yogur con cultivos iniciadores puros para obtener máxima potencia probiótica y control total sobre las cepas bacterianas.',
     imagenPrincipal: {
-      src: '/images/yogurt-cultivos.png',
+      src: '/images/yogurt-cultivos.webp',
       alt: 'Yogur casero hecho con cultivos puros en frascos de vidrio'
     },
     fechaPublicacion: '2024-06-15T00:00:00+00:00',
@@ -965,7 +965,7 @@ export const recetasData: RecetasData = {
         paso: 'Preparar cultivo iniciador',
         descripcion: 'Saca el cultivo liofilizado del freezer 30 minutos antes de usar. Prepara un vaso pequeño con 50ml de leche tibia (37°C) para rehidratar el cultivo. Este paso es crucial para activar las bacterias dormantes.',
         imagen: {
-          src: '/images/yogurt-iniciador-frascos.png',
+          src: '/images/yogurt-iniciador-frascos.webp',
           alt: 'Cultivo liofilizado siendo rehidratado en leche tibia'
         }
       },
@@ -985,7 +985,7 @@ export const recetasData: RecetasData = {
         paso: 'Fermentación controlada',
         descripcion: 'Vierte en frascos esterilizados y fermenta a 43°C durante 4-6 horas para yogur suave, 8-12 horas para más acidez. Usa yogurtera, horno con luz encendida, o deshidratador. La temperatura debe ser constante (±2°C).',
         imagen: {
-          src: '/images/yogurtera-frascos-yogurt.png',
+          src: '/images/yogurtera-frascos-yogurt.webp',
           alt: 'Frascos de yogur en yogurtera durante fermentación'
         }
       },

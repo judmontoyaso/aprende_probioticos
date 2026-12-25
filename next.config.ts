@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   poweredByHeader: false,
+  // El blog se regenera en el servidor y necesita leer estos archivos.
+  outputFileTracingIncludes: { '/blog/[slug]': ['./content/**/*'], '/blog': ['./content/**/*'], '/': ['./content/**/*'], '/sitemap.xml': ['./content/**/*'] },
   async headers() {
     return [
       {
@@ -26,8 +26,13 @@ const nextConfig: NextConfig = {
             value: 'SAMEORIGIN'
           },
           {
-            key: 'X-XSS-Protection',
-            value: '1; mode=block'
+            // Sin script-src: AdSense y Analytics cargan scripts de dominios cambiantes.
+            key: 'Content-Security-Policy',
+            value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'"
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=()'
           },
           {
             key: 'Referrer-Policy',
@@ -57,6 +62,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Rediseño: páginas fusionadas e imágenes convertidas a WebP
+      { source: '/salud-humana', destination: '/blog/salud-humana', permanent: true },
+      { source: '/donde-comprar/buscador', destination: '/donde-comprar', permanent: true },
+      { source: '/images/:file(.*)\\.png', destination: '/images/:file.webp', permanent: true },
       // Redirects de estructura antigua
       {
         source: '/recursos/articulos',

@@ -30,7 +30,7 @@ export interface CondicionData {
     pregunta: string;
     respuesta: string;
   }[];
-  recomendacionesDoctor?: string;
+  consejo?: string;
 }
 
 interface CondicionesData {
@@ -42,7 +42,7 @@ export const condicionesData: CondicionesData = {
     titulo: 'Probióticos para la Salud Digestiva',
     descripcion: 'Cómo los probióticos pueden ayudar a mejorar problemas digestivos como síndrome del intestino irritable, enfermedad inflamatoria intestinal y estreñimiento.',
     imagenPrincipal: {
-      src: '/images/beneficios-digestivos.png',
+      src: '/images/beneficios-digestivos.webp',
       alt: 'Sistema digestivo saludable con bacterias beneficiosas'
     },
     fechaPublicacion: '2024-05-15T10:00:00+00:00',
@@ -170,7 +170,7 @@ export const condicionesData: CondicionesData = {
         respuesta: 'Ambas fuentes tienen ventajas. Los alimentos fermentados como el yogur y el kéfir proporcionan probióticos junto con nutrientes adicionales. Los suplementos ofrecen cepas específicas y dosis controladas, lo que puede ser importante para tratar condiciones particulares. Para muchas personas, una combinación de ambos enfoques puede ser óptima.'
       }
     ],
-    recomendacionesDoctor: 'Para problemas digestivos crónicos, recomiendo comenzar con modificaciones dietéticas y de estilo de vida antes de considerar los probióticos. Una vez que decides probar probióticos, elige cepas específicas para tu condición particular y mantenlas durante al menos 4 semanas para evaluar su efectividad. Lleva un registro de tus síntomas y consulta con tu gastroenterólogo si no observas mejoría.'
+    consejo: 'Si tienes un problema digestivo crónico, habla con tu médico antes de probar probióticos. Si decides usarlos, elige cepas estudiadas para tu caso, mantenlas al menos 4 semanas y anota tus síntomas para valorar si te ayudan.'
   },
   // ... Otras condiciones se agregarán aquí
 };
