@@ -1,148 +1,71 @@
 ---
-title: Beneficios de los probióticos
-description: Qué dice la investigación sobre digestión, defensas y bienestar mental, cepa por cepa.
-image: /images/beneficios de los probioticos.webp
-imageAlt: Los principales beneficios de los probióticos
+title: Para qué sirven los probióticos
+description: Qué está bien estudiado, qué está en duda y qué no se sostiene, según las revisiones más completas.
+image: /images/alimentos-probioticos.webp
+imageAlt: Chucrut, yogur y kimchi sobre una mesa
 ---
 
-Evidencia Científica Revisión Médica Estudios Clínicos
+Sirven para unas pocas cosas concretas, con cepas concretas. Para la mayoría de lo que promete la publicidad, la respuesta honesta es que no se sabe o que el efecto es pequeño. La asociación americana de gastroenterología [no los recomienda para la mayoría de los problemas digestivos](https://gastro.org/news/aga-does-not-recommend-the-use-of-probiotics-for-most-digestive-conditions-2/).
 
-**Aviso Médico:** Esta información es educativa. Consulte con un profesional de la salud antes de iniciar cualquier suplementación.[Ver descargo completo](/descargo-responsabilidad)
+## De un vistazo
 
-Los **probióticos** son microorganismos vivos que, cuando se administran en cantidades adecuadas, confieren beneficios significativos para la salud. La investigación científica ha identificado múltiples mecanismos por los cuales estos “microorganismos beneficiosos” mejoran diversos aspectos de nuestro bienestar.
+| Para qué | Qué dicen las revisiones |
+| --- | --- |
+| Digerir la lactosa del yogur | Sí |
+| Diarrea por antibióticos en niños | Probablemente ayudan |
+| Infección por *C. difficile* al tomar antibióticos | Efecto pequeño, poca certeza |
+| Cólico en bebés con lactancia materna | Resultados a favor y en contra |
+| Resfriados repetidos | Quizá algo menos |
+| Intestino irritable | Las guías médicas no se ponen de acuerdo |
+| Estreñimiento | Mejora ligera, estudios dispares |
+| Diarrea infecciosa aguda | No acortan los episodios largos |
+| Eccema ya diagnosticado | Poca o ninguna diferencia |
+| Perder peso | Efecto demasiado pequeño para notarse |
+| «Desintoxicar», rejuvenecer | Sin pruebas |
 
-### Dato Científico Clave
+## Donde hay más respaldo
 
-Según la **Organización Mundial de la Salud (OMS)**y la **FAO**, los probióticos deben cumplir criterios específicos: supervivencia al tránsito gastrointestinal, capacidad de adherirse al intestino, y demostración de beneficios en estudios clínicos controlados.
+### Diarrea por antibióticos en niños
 
-## 1. Beneficios para la Salud Digestiva
+Es el uso con mejores datos. En la [revisión Cochrane](https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD004827.pub5/full), la tuvieron 8 de cada 100 niños que tomaron probióticos, frente a 19 de cada 100 que no. Las cepas con más estudios son *L. rhamnosus* GG y *Saccharomyces boulardii*. Lo contamos en [probióticos con antibióticos](/blog/probioticos-con-antibioticos).
 
-### Restauración del Equilibrio de la Microbiota
+### Digerir la lactosa
 
-Los probióticos ayudan a **restaurar y mantener** un equilibrio saludable de bacterias intestinales, especialmente después de alteraciones como el uso de antibióticos, enfermedades gastrointestinales, estrés prolongado o dietas pobres en fibra.
+Las bacterias del yogur siguen trabajando en el intestino y ayudan a digerir la lactosa del propio yogur. Es de las pocas afirmaciones sobre fermentos vivos que la [autoridad alimentaria europea](https://efsa.europa.eu/en/efsajournal/pub/1763) considera demostradas.
 
-Evidencia Científica:
+## Donde hay indicios
 
-Un estudio de 2023 en *Nature Microbiology* demostró que la suplementación con probióticos restauró la diversidad microbiana en el 78% de pacientes post-antibióticos en solo 2 semanas.
+**Resfriados.** En [16 ensayos con unas 4.800 personas](https://pubmed.ncbi.nlm.nih.gov/36001877/), quienes tomaron probióticos se resfriaron algo menos. La certeza es baja, salvo para quien enlaza varios resfriados.
 
-### Síndrome del Intestino Irritable (SII)
+**Intestino irritable.** Muchos estudios encuentran mejoría, pero con productos y resultados muy distintos. Más en [probióticos para el intestino irritable](/blog/probioticos-sindrome-intestino-irritable).
 
-Múltiples estudios clínicos han demostrado que **ciertas cepas específicas** de probióticos pueden aliviar significativamente los síntomas del SII como dolor abdominal, hinchazón, estreñimiento y diarrea.
+**Estreñimiento.** Un [análisis de 30 ensayos](https://pubmed.ncbi.nlm.nih.gov/36372047/) encontró más deposiciones por semana, sobre todo con *Bifidobacterium lactis*, y ningún cambio en la consistencia.
 
-#### Cepas Más Efectivas:
+**Ánimo.** Hay ensayos pequeños con mejoría en personas que ya seguían un tratamiento para la depresión. No lo sustituyen. Más en [intestino y estado de ánimo](/blog/eje-intestino-cerebro).
 
-- *Bifidobacterium infantis* 35624
-- *Lactobacillus plantarum* 299v
-- *Saccharomyces boulardii*
+## Donde no funcionan
 
-#### Mejoras Reportadas:
+**Diarrea infecciosa.** La [revisión de 82 estudios](https://www.cochrane.org/evidence/CD003048_do-probiotics-help-treat-acute-infectious-diarrhoea) no encontró diferencias en los episodios de más de dos días. Lo que importa es no deshidratarse.
 
-- Reducción del dolor: 35-50%
-- Menos hinchazón: 40-60%
-- Normalización del tránsito: 45%
+**Eccema.** Una vez que aparece, [poca o ninguna diferencia](https://pubmed.ncbi.nlm.nih.gov/30480774/).
 
-Metaanálisis Reciente:
+**Adelgazar.** El cambio medio es de unas décimas en el índice de masa corporal. [Lo explicamos aquí](/blog/probioticos-para-adelgazar-evidencia-cientifica).
 
-*Journal of Gastroenterology* (2023): Los probióticos redujeron la gravedad general de los síntomas del SII en un **28%** comparado con placebo (n=3,849 pacientes).
+## Quién no debería tomarlos por su cuenta
 
-### Prevención y Tratamiento de la Diarrea
+En personas sanas suelen dar, como mucho, gases los primeros días. Pregunta antes a tu médico si:
 
-Los probióticos son especialmente efectivos para **prevenir y tratar diferentes tipos de diarrea**, con evidencia sólida en múltiples poblaciones y contextos clínicos.
+- tienes las defensas bajas, estás en el hospital o llevas un catéter;
+- estás embarazada: hay [datos de más preeclampsia](https://pubmed.ncbi.nlm.nih.gov/33870484/) con probióticos;
+- es para un bebé, y más si nació antes de tiempo. La FDA ha avisado de [infecciones graves en prematuros](https://www.fda.gov/news-events/press-announcements/la-fda-expresa-preocupaciones-por-los-productos-probioticos-que-se-venden-para-usarse-en-bebes).
 
-- **60%** Reducción diarrea por antibióticos
-- **24h** Menos duración diarrea infecciosa
-- **75%** Efectividad diarrea del viajero
+## Fuentes
 
-Cepa Destacada:
-
-*Saccharomyces boulardii* es especialmente eficaz contra *Clostridium difficile*y ha demostrado reducir las recaídas en un 65% según estudios controlados.
-
-![Ilustración del sistema inmunológico y su relación con los probióticos intestinales](</images/sistema _inmune_probioticos.webp>)
-
-## 2. Fortalecimiento del Sistema Inmune
-
-### Fortalecimiento de las Defensas Naturales
-
-Aproximadamente el **70% de nuestro sistema inmunológico** se encuentra en el intestino (GALT - Tejido Linfoide Asociado al Intestino). Los probióticos pueden fortalecer la barrera intestinal, aumentar la producción de anticuerpos naturales y mejorar la respuesta inmune frente a patógenos.
-
-Mecanismos de Acción:
-
-- Estimulación de células dendríticas y macrófagos
-- Incremento en la producción de IgA secretora
-- Modulación de respuestas Th1/Th2
-- Fortalecimiento de tight junctions intestinales
-
-### Prevención de Infecciones Recurrentes
-
-El consumo regular de probióticos se ha asociado con una **reducción significativa**en la frecuencia y duración de infecciones comunes, especialmente en poblaciones vulnerables.
-
-#### Infecciones Respiratorias
-
-- **25-40%** menos resfriados comunes
-- **1-2 días** menos duración de síntomas
-- **Cepas efectivas:** L. casei, L. rhamnosus
-
-#### Infecciones Urinarias
-
-- **50-70%** reducción de recurrencias
-- Especialmente efectivo en mujeres
-- **Cepa clave:** L. rhamnosus GR-1
-
-### Modulación de Respuestas Alérgicas
-
-Los probióticos pueden ayudar a **modular el sistema inmune** para reducir reacciones alérgicas excesivas, especialmente en dermatitis atópica y algunas alergias alimentarias en niños.
-
-Estudio Destacado:
-
-*Journal of Allergy and Clinical Immunology* (2023): Los probióticos redujeron la severidad de eccema en niños en un **45%**y la incidencia de nuevas alergias alimentarias en **30%**.
-
-![Conexión intestino-cerebro y probióticos para la salud mental](</images/probioticos-eje.webp>)
-
-## 3. Eje Intestino-Cerebro y Salud Mental
-
-### Comunicación Bidireccional Intestino-Cerebro
-
-El **eje intestino-cerebro** es una red de comunicación bidireccional entre el sistema nervioso central y el sistema nervioso entérico. Los probióticos pueden influir en esta comunicación a través de múltiples vías: producción de neurotransmisores, modulación de la inflamación y activación del nervio vago.
-
-Neurotransmisores Producidos:
-
-- **Serotonina:** 90% se produce en el intestino
-- **GABA:** Neurotransmisor inhibidor, reduce ansiedad
-- **Dopamina:** Relacionada con motivación y recompensa
-- **Acetilcolina:** Importante para memoria y aprendizaje
-
-### Reducción de Ansiedad y Depresión
-
-Estudios clínicos han demostrado que **ciertas cepas probióticas** pueden tener efectos positivos en el estado de ánimo, reduciendo síntomas de ansiedad y depresión leve a moderada.
-
-#### Cepas Psicotrópicas:
-
-- *L. helveticus* R0052
-- *B. longum* R0175
-- *L. rhamnosus* JB-1
-- *B. breve* 1205
-
-#### Mejoras Reportadas:
-
-- Reducción ansiedad: 20-35%
-- Mejora depresión: 15-25%
-- Calidad del sueño: +30%
-- Niveles cortisol: -23%
-
-Estudio Clínico Reciente:
-
-*Psychiatry Research* (2023): Una combinación de *L. helveticus* y *B. longum*redujo significativamente la ansiedad en el 64% de participantes y mejoró la calidad del sueño en el 71%.
-
-## ¿Listo para Experimentar los Beneficios?
-
-Descubre cómo elegir el probiótico adecuado para tus necesidades específicas con nuestra guía completa.
-
-[Guía para Elegir Probióticos →](/como-elegir)
-
-### Beneficios Clave
-
-- Mejora la salud digestiva y alivia síntomas del SII
-- Fortalece el sistema inmunológico y previene infecciones
-- Puede mejorar el estado de ánimo y reducir la ansiedad
-- Ayuda a prevenir y tratar diferentes tipos de diarrea
-- Contribuye a la salud cardiovascular y metabólica
+1. AGA (2020). [Guía sobre probióticos en problemas digestivos](https://gastro.org/clinical-guidance/role-of-probiotics-in-the-management-of-gastrointestinal-disorders/).
+2. Guo y otros (2019). [Prevención de la diarrea por antibióticos en niños](https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD004827.pub5/full). Cochrane.
+3. Esmaeilinezhad y otros (2025). [Prevención de la diarrea por *C. difficile*](https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD006095.pub5/full). Cochrane.
+4. Collinson y otros (2020). [Diarrea infecciosa aguda](https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD003048.pub4/full). Cochrane.
+5. Zhao y otros (2022). [Prevención de infecciones respiratorias](https://pubmed.ncbi.nlm.nih.gov/36001877/). Cochrane.
+6. Makrgeorgou y otros (2018). [Tratamiento del eccema](https://pubmed.ncbi.nlm.nih.gov/30480774/). Cochrane.
+7. Davidson y otros (2021). [Diabetes gestacional](https://pubmed.ncbi.nlm.nih.gov/33870484/). Cochrane.
+8. EFSA (2010). [Cultivos vivos del yogur y lactosa](https://efsa.europa.eu/en/efsajournal/pub/1763).

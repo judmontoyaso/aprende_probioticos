@@ -1,71 +1,47 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { cache } from 'react';
-import { categoryLabel, listArticles } from '@/lib/articles';
-import { docSlugs, getDoc } from '@/lib/content';
-import { formatDate, imageSrc, SITE } from '@/lib/site';
-import { getAllArticleSlugs, getArticleBySlug } from '@/lib/supabase/articles';
+import { ARTICLES, categoryLabel } from '@/lib/articles';
+import { formatDate, SITE } from '@/lib/site';
 import Card from '../../ui/Card';
 import JsonLd from '../../ui/JsonLd';
 import LongRead from '../../ui/LongRead';
 import PageHead from '../../ui/PageHead';
 
-export const revalidate = 3600;
+export const dynamicParams = false;
 
 type Props = { params: Promise<{ slug: string }> };
 
-/** Primero los artículos del repositorio (content/blog) y después los de Supabase. */
-const load = cache(async (slug: string) => {
-  const doc = getDoc('blog', slug);
-  if (doc) {
-    return {
-      title: doc.title,
-      description: doc.description,
-      image: doc.image!,
-      imageAlt: doc.imageAlt ?? doc.title,
-      category: doc.category ?? 'salud',
-      date: doc.date!,
-      body: doc.body,
-      format: 'md' as const,
-    };
-  }
-  const a = await getArticleBySlug(slug);
-  if (!a?.use_template || !a.content) return null;
-  return {
-    title: a.title,
-    description: a.description,
-    image: imageSrc(a.image_url),
-    imageAlt: a.image_alt,
-    category: a.category,
-    date: a.published_at,
-    body: a.content,
-    format: 'mdx' as const,
-  };
-});
-
-export async function generateStaticParams() {
-  const slugs = new Set([...docSlugs('blog'), ...(await getAllArticleSlugs())]);
-  return [...slugs].map((slug) => ({ slug }));
+export function generateStaticParams() {
+  return ARTICLES.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+const find = async (params: Props['params']) => {
   const { slug } = await params;
-  const article = await load(slug);
-  if (!article) return { title: 'Artículo no encontrado' };
+  return ARTICLES.find((a) => a.slug === slug);
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const article = await find(params);
+  if (!article) return {};
   return {
     title: article.title,
     description: article.description,
-    alternates: { canonical: `/blog/${slug}` },
-    openGraph: { type: 'article', images: [article.image], publishedTime: article.date },
+    alternates: { canonical: `/blog/${article.slug}` },
+    openGraph: {
+      type: 'article',
+      images: [article.image],
+      publishedTime: article.date,
+      modifiedTime: article.updated ?? article.date,
+    },
   };
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const { slug } = await params;
-  const article = await load(slug);
+  const article = await find(params);
   if (!article) notFound();
+  const { slug } = article;
 
-  const others = (await listArticles()).filter((a) => a.slug !== slug);
+  const others = ARTICLES.filter((a) => a.slug !== slug);
   const related = [
     ...others.filter((a) => a.category === article.category),
     ...others.filter((a) => a.category !== article.category),
@@ -74,9 +50,11 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <PageHead title={article.title} intro={article.description} crumbs={[{ href: '/blog', label: 'Blog' }]}>
-        <p className="mt-5 text-rosa">{categoryLabel(article.category)}, {formatDate(article.date)}</p>
+        <p className="mt-5 text-rosa">
+          {categoryLabel(article.category)}, {article.updated ? `revisado el ${formatDate(article.updated)}` : formatDate(article.date)}
+        </p>
       </PageHead>
-      <LongRead source={article.body} format={article.format} image={article.image} imageAlt={article.imageAlt} />
+      <LongRead source={article.body} image={article.image} imageAlt={article.imageAlt} />
       <section className="wrap pb-16">
         <h2 className="text-[clamp(1.7rem,3.5vw,2.3rem)]">Sigue leyendo</h2>
         <div className="mt-7 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -93,6 +71,7 @@ export default async function ArticlePage({ params }: Props) {
           description: article.description,
           image: [new URL(article.image, SITE.url).href],
           datePublished: article.date,
+          dateModified: article.updated ?? article.date,
           author: { '@type': 'Organization', name: SITE.name },
           publisher: { '@id': `${SITE.url}/#org` },
           mainEntityOfPage: `${SITE.url}/blog/${slug}`,

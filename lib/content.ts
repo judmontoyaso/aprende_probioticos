@@ -1,16 +1,20 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-export type DocKind = 'guias' | 'blog';
+export type DocKind = 'guias' | 'blog' | 'tipos' | 'condiciones';
 
 export interface Doc {
   slug: string;
   title: string;
   description: string;
-  image?: string;
-  imageAlt?: string;
+  image: string;
+  imageAlt: string;
+  /** Publicación y última revisión, AAAA-MM-DD. */
   date?: string;
+  updated?: string;
   category?: string;
+  /** `si` en el artículo que abre el blog. */
+  featured?: string;
   body: string;
 }
 
@@ -34,5 +38,15 @@ export function getDoc(kind: DocKind, slug: string): Doc | null {
       return [line.slice(0, i).trim(), line.slice(i + 1).trim()];
     }),
   );
-  return { ...meta, slug, title: meta.title, description: meta.description, body: match[2].trim() };
+  return {
+    ...meta,
+    slug,
+    title: meta.title,
+    description: meta.description,
+    image: meta.image ?? '',
+    imageAlt: meta.imageAlt ?? '',
+    body: match[2].trim(),
+  };
 }
+
+export const getDocs = (kind: DocKind): Doc[] => docSlugs(kind).map((slug) => getDoc(kind, slug)!);

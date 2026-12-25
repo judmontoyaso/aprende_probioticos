@@ -18,7 +18,7 @@ export default function StudiesPage() {
     <>
       <PageHead title="Buscar estudios" intro="Consulta artículos de revistas científicas sobre probióticos en el catálogo abierto CrossRef." crumbs={[{ href: '/guias', label: 'Guías' }]} />
       <div className="wrap py-12"><StudySearch /></div>
-      <div className="border-t border-linea"><LongRead source={guide} format="md" /></div>
+      <div className="border-t border-linea"><LongRead source={guide} /></div>
     </>
   );
 }

@@ -1,15 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { listArticles } from '@/lib/articles';
+import { ARTICLES } from '@/lib/articles';
 import { docSlugs } from '@/lib/content';
 import { RECIPES } from '@/lib/recipes';
 import { SITE } from '@/lib/site';
-import { condicionSlugs } from './condiciones/data';
 import { COUNTRIES } from './donde-comprar/utils';
-import { tipoSlugs } from './tipos/data';
 
-export const revalidate = 3600;
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '',
     '/recetas',
@@ -25,8 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/contacto',
     ...docSlugs('guias').map((s) => `/${s}`),
     ...RECIPES.map((r) => `/recetas/${r.slug}`),
-    ...tipoSlugs.map((s) => `/tipos/${s}`),
-    ...condicionSlugs.map((s) => `/condiciones/${s}`),
+    ...docSlugs('tipos').map((s) => `/tipos/${s}`),
+    ...docSlugs('condiciones').map((s) => `/condiciones/${s}`),
     ...COUNTRIES.flatMap((c) => [
       `/donde-comprar/${c.slug}`,
       ...c.cities.map((city) => `/donde-comprar/${c.slug}/${city.slug}`),
@@ -34,6 +30,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   return [
     ...paths.map((path) => ({ url: `${SITE.url}${path}` })),
-    ...(await listArticles()).map((a) => ({ url: `${SITE.url}/blog/${a.slug}`, lastModified: a.date })),
+    ...ARTICLES.map((a) => ({ url: `${SITE.url}/blog/${a.slug}`, lastModified: a.updated ?? a.date })),
   ];
 }

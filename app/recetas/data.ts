@@ -55,7 +55,7 @@ interface RecetasData {
 export const recetasData: RecetasData = {
   'yogur-casero': {
     titulo: 'Yogur casero para empezar',
-    descripcion: 'El método más fácil para hacer yogur casero usando yogur comercial como iniciador. Perfecto para comenzar tu aventura en alimentos fermentados.',
+    descripcion: 'Leche y un par de cucharadas de otro yogur. Es la mejor receta para empezar a fermentar.',
     imagenPrincipal: {
       src: '/images/yogurt-recetas.webp',
       alt: 'Yogur casero para principiantes en recipiente de vidrio con frutas frescas'
@@ -65,9 +65,7 @@ export const recetasData: RecetasData = {
     dificultad: 'Fácil',
     porciones: 4,
     introduccion: `
-      <p>Esta es la forma más simple y accesible de comenzar a hacer yogur casero. Usando yogur comercial como iniciador, puedes crear tu propio yogur sin necesidad de equipos especializados o cultivos difíciles de conseguir.</p>
-      <p>Hacer yogur casero es una práctica tradicional en muchas culturas por una buena razón: el proceso es simple, requiere pocos ingredientes y el resultado es un alimento nutritivo, rico en proteínas y cargado de bacterias beneficiosas para tu microbiota intestinal.</p>
-      <p>Esta receta es perfecta para principiantes que quieren experimentar con alimentos fermentados sin complicaciones técnicas. Una vez que domines este método, podrás avanzar a técnicas más avanzadas.</p>
+      <p>Para hacer yogur basta leche y un par de cucharadas de otro yogur. Las bacterias del primero convierten la leche en más yogur mientras se mantiene tibia.</p><p>Lo único delicado es la temperatura: si la leche está demasiado caliente mata el cultivo, y si está fría no cuaja. Con un termómetro sale a la primera.</p>
     `,
     ingredientes: [
       {
@@ -139,34 +137,30 @@ export const recetasData: RecetasData = {
     ],
     beneficios: [
       {
-        titulo: 'Rico en bacterias beneficiosas',
-        descripcion: 'El yogur casero contiene una mayor cantidad de bacterias probióticas viables que muchos productos comerciales, ya que no pasa por procesos de pasteurización después de la fermentación.'
+        titulo: 'Proteína y calcio',
+        descripcion: 'Los mismos que la leche con la que lo haces.'
       },
       {
-        titulo: 'Proteínas y calcio de alta calidad',
-        descripcion: 'Es una excelente fuente de proteínas completas y calcio biodisponible, nutrientes esenciales para la salud ósea y muscular.'
+        titulo: 'Se digiere mejor que la leche',
+        descripcion: 'Las bacterias gastan parte de la lactosa y, ya en el intestino, ayudan a digerir la que queda.'
       },
       {
-        titulo: 'Mejora la digestión láctea',
-        descripcion: 'Durante la fermentación, las bacterias descomponen parcialmente la lactosa, haciendo que el yogur sea más digerible para personas con intolerancia leve a la lactosa.'
-      },
-      {
-        titulo: 'Sin aditivos artificiales',
-        descripcion: 'Al prepararlo en casa, evitas conservantes, estabilizantes, azúcares añadidos y otros aditivos presentes en muchos yogures comerciales.'
+        titulo: 'Sin azúcar añadido',
+        descripcion: 'Lleva solo leche y cultivo. Lo endulzas tú, si quieres.'
       }
     ],
     probioticosPresentes: [
       {
         nombre: 'Lactobacillus bulgaricus',
-        descripcion: 'Una de las bacterias características del yogur tradicional, contribuye a su acidez y aroma característico. Ayuda a la digestión de la lactosa y tiene propiedades antiinflamatorias.'
+        descripcion: 'Da la acidez y buena parte del aroma.'
       },
       {
         nombre: 'Streptococcus thermophilus',
-        descripcion: 'Trabaja en sinergia con L. bulgaricus para fermentar la leche. Produce ácido láctico y contribuye a la textura cremosa del yogur. Puede ayudar a mejorar la salud digestiva y fortalecer el sistema inmune.'
+        descripcion: 'Arranca la fermentación y ayuda a espesar.'
       },
       {
-        nombre: 'Cultivos adicionales (según el yogur iniciador)',
-        descripcion: 'Dependiendo del yogur que uses como iniciador, puedes incorporar una variedad más amplia de cepas probióticas como Lactobacillus acidophilus, Bifidobacterium lactis, Lactobacillus casei y otros.'
+        nombre: 'Otros, según el yogur que uses',
+        descripcion: 'Algunos yogures llevan bifidobacterias u otros cultivos añadidos. Pueden pasar a tu lote, pero no sabrás en qué cantidad.'
       }
     ],
     variaciones: [
@@ -180,7 +174,7 @@ export const recetasData: RecetasData = {
       },
       {
         titulo: 'Yogur de baja temperatura',
-        descripcion: 'Para preservar más bacterias probióticas, puedes fermentar a una temperatura más baja (38-40°C) durante más tiempo (12-24 horas). Esto resulta en un yogur menos ácido pero con mayor actividad probiótica.'
+        descripcion: 'Fermenta a 38-40°C durante más tiempo, de 10 a 14 horas. Suele quedar más cremoso y suelta menos suero.'
       }
     ],
     faq: [
@@ -202,20 +196,103 @@ export const recetasData: RecetasData = {
       },
       {
         pregunta: '¿Cuándo debería considerar usar cultivos puros en lugar de yogur comercial?',
-        respuesta: 'Si ya dominas esta receta básica y quieres máxima potencia probiótica, control total sobre las cepas, o hacer yogur regularmente, considera probar cultivos iniciadores puros. Ofrecen 10-50x más bacterias y resultados más consistentes, pero requieren más precisión técnica.'
+        respuesta: 'Cuando hagas yogur a menudo y quieras que siempre salga igual. Sabrás qué bacterias lleva, pero hay que medir mejor la temperatura.'
       },
       {
         pregunta: '¿Por qué usar un solo recipiente hermético en lugar de varios frascos pequeños?',
         respuesta: 'Un recipiente de 1 litro es más práctico para principiantes: es más fácil de manejar, mantener limpio, y permite mejor control de temperatura durante la fermentación. Además, facilita el almacenamiento y permite servir directamente desde el mismo contenedor.'
       }
     ],
-    notas: `<p>El éxito en la elaboración de yogur casero depende en gran medida de la calidad de los ingredientes y del control de la temperatura. Con un poco de práctica, podrás ajustar los tiempos y temperaturas para lograr exactamente la textura y sabor que prefieres.</p><p>Recuerda que la fermentación es un proceso vivo y puede variar de un lote a otro. ¡Disfruta experimentando con esta antigua técnica de conservación de alimentos!</p>`,
-    beneficiosPrincipales: ['Probióticos naturales', 'Rico en proteínas', 'Sin conservantes']
+    notas: `Cuando la leche o la temperatura cambian, el resultado también. Anota qué hiciste en cada lote y repite el que más te guste.`,
+    beneficiosPrincipales: ['Fácil', 'Proteína y calcio', 'Sin azúcar añadido']
+  },
+
+  'kefir-leche': {
+    titulo: 'Kéfir de leche casero',
+    descripcion: 'Leche, gránulos y un día de espera. Es el fermento más fácil de mantener, y los gránulos duran años.',
+    imagenPrincipal: {
+      src: '/images/kefir_photo.webp',
+      alt: 'Vaso de kéfir de leche con gránulos en una cuchara de madera'
+    },
+    fechaPublicacion: '2026-12-25T00:00:00+00:00',
+    tiempoPreparacion: '18-24 horas',
+    dificultad: 'Fácil',
+    porciones: 2,
+    introduccion: `
+      <p>El kéfir de leche se hace con unos gránulos blancos parecidos a la coliflor, que en Colombia y México se conocen como búlgaros. Son bacterias y levaduras que viven juntas y se alimentan de la lactosa.</p>
+      <p>No hace falta calentar la leche ni controlar la temperatura con precisión. Si no tienes gránulos, mira <a href="/blog/donde-conseguir-granulos-kefir-scoby">dónde conseguirlos</a>.</p>
+    `,
+    ingredientes: [
+      { nombre: 'gránulos de kéfir de leche', cantidad: '2 cucharadas', nota: 'vivos; los de agua no sirven' },
+      { nombre: 'leche entera pasteurizada', cantidad: '500 ml', nota: 'mejor que no sea UHT' }
+    ],
+    materialesRequeridos: [
+      'Frasco de vidrio de al menos 750 ml',
+      'Tela fina o filtro de café y una banda elástica',
+      'Colador de malla fina',
+      'Cuchara de madera o silicona',
+      'Botella limpia para guardarlo'
+    ],
+    instrucciones: [
+      {
+        paso: 'Lavar el material',
+        descripcion: 'Lava el frasco, el colador y la cuchara con agua caliente y jabón. Aclara bien: los restos de jabón dañan los gránulos.'
+      },
+      {
+        paso: 'Mezclar',
+        descripcion: 'Pon los gránulos en el frasco y añade la leche. Deja un par de dedos libres arriba, porque sube un poco.'
+      },
+      {
+        paso: 'Tapar y esperar',
+        descripcion: 'Cubre con la tela y la banda. Déjalo entre 18 y 29 °C, lejos del sol, de 18 a 24 horas. Muévelo con suavidad una o dos veces.'
+      },
+      {
+        paso: 'Comprobar',
+        descripcion: 'Está listo cuando ha espesado y huele ácido, como un yogur líquido. Si ves suero amarillento separado, ha fermentado de más: se puede tomar, pero estará más ácido.'
+      },
+      {
+        paso: 'Colar',
+        descripcion: 'Pasa el kéfir por el colador, moviendo con la cuchara hasta que solo queden los gránulos. No hace falta lavarlos.'
+      },
+      {
+        paso: 'Guardar y repetir',
+        descripcion: 'Lleva el kéfir a la nevera y tómalo en una semana. Pon los gránulos en leche nueva para empezar otro lote.'
+      }
+    ],
+    consejos: [
+      'Los dos o tres primeros lotes con gránulos nuevos suelen salir flojos: tíralos y sigue.',
+      'Con calor va más rápido. Empieza a mirarlo a las 12 horas.',
+      'Si te sobra leche fermentada demasiado pronto, usa menos gránulos.',
+      'Para un descanso de hasta dos semanas, guarda los gránulos en leche dentro de la nevera.',
+      'Los gránulos crecen. Regala los que te sobren o añádelos a un batido.'
+    ],
+    beneficios: [
+      { titulo: 'Proteína y calcio', descripcion: 'Los mismos que la leche con la que lo haces.' },
+      { titulo: 'Menos lactosa que la leche', descripcion: 'Los gránulos gastan una parte. A algunas personas con intolerancia les sienta bien; prueba con poca cantidad.' },
+      { titulo: 'Muy útil en la cocina', descripcion: 'Sirve en batidos, aderezos, marinados y masas en lugar del yogur líquido.' }
+    ],
+    probioticosPresentes: [
+      { nombre: 'Lactobacilos y otras bacterias lácticas', descripcion: 'Acidifican y espesan la leche. Las especies cambian de unos gránulos a otros.' },
+      { nombre: 'Levaduras', descripcion: 'Aportan un poco de gas, aroma y una cantidad muy pequeña de alcohol.' }
+    ],
+    variaciones: [
+      { titulo: 'Más espeso', descripcion: 'Cuélalo en un paño limpio dentro de la nevera durante unas horas. Queda como un queso para untar.' },
+      { titulo: 'Con fruta', descripcion: 'Bate el kéfir ya colado con fruta. Nunca añadas fruta con los gránulos dentro.' },
+      { titulo: 'Con gas', descripcion: 'Una vez colado, déjalo en una botella cerrada a temperatura ambiente unas 12 horas y luego a la nevera. Ábrela con cuidado.' }
+    ],
+    faq: [
+      { pregunta: '¿Puedo usar leche vegetal?', respuesta: 'Los gránulos necesitan lactosa. Aguantan algún lote en leche de coco, pero se debilitan: devuélvelos a leche de vaca, cabra u oveja entre uno y otro. Si no tomas lácteos, haz kéfir de agua, que usa otros gránulos.' },
+      { pregunta: '¿Se puede usar metal?', respuesta: 'Un colador o una cuchara de acero inoxidable no dañan los gránulos por un contacto breve. Evita el aluminio y el cobre, y no fermentes en recipientes de metal.' },
+      { pregunta: '¿Cómo sé si se ha estropeado?', respuesta: 'Por moho con pelusa de cualquier color, manchas rosas o un olor a podrido. En ese caso tira también los gránulos. Que esté muy ácido o se separe el suero es normal.' },
+      { pregunta: '¿Cuánto puedo tomar?', respuesta: 'Empieza con medio vaso al día y sube si te sienta bien. Es normal notar algo más de gases los primeros días.' }
+    ],
+    notas: `Usa siempre leche pasteurizada. Si estás en el embarazo o tienes las defensas bajas, consulta antes de tomar fermentados caseros.`,
+    beneficiosPrincipales: ['Fácil de mantener', 'Proteína y calcio', 'Listo en un día']
   },
 
   'kefir-agua': {
     titulo: 'Kéfir de agua con panela',
-    descripcion: 'Bebida probiótica tradicional latinoamericana usando aguapanela como endulzante natural, rica en minerales y bacterias beneficiosas.',
+    descripcion: 'Una bebida con gas y sin lácteos, hecha con aguapanela y gránulos de kéfir de agua.',
     imagenPrincipal: {
       src: '/images/kefir_recetas.webp',
       alt: 'Kéfir de agua con aguapanela en botella de vidrio con limón'
@@ -225,9 +302,7 @@ export const recetasData: RecetasData = {
     dificultad: 'Fácil',
     porciones: 6,
     introduccion: `
-      <p>El kéfir de agua con aguapanela es una fusión perfecta entre la tradición probiótica europea y los sabores latinoamericanos. La aguapanela, además de endulzar naturalmente, aporta minerales esenciales como hierro, calcio y potasio que nutren tanto a los gránulos de kéfir como a tu organismo.</p>
-      <p>Esta bebida fermentada combina los beneficios probióticos del kéfir tradicional con la riqueza nutricional de la panela, creando una alternativa saludable y culturalmente relevante a las bebidas comerciales procesadas.</p>
-      <p>Los gránulos de kéfir prosperan especialmente bien con aguapanela debido a su contenido natural de minerales, produciendo una bebida más nutritiva y con mejor sabor que las versiones con azúcar refinado.</p>
+      <p>El kéfir de agua es una bebida fermentada sin lácteos, ligera y con gas. Se hace con gránulos, también llamados tibicos, que se alimentan de azúcar.</p><p>Esta versión usa panela. Además de dulzor, aporta minerales que a los gránulos les vienen bien, y deja un sabor tostado muy distinto al del azúcar blanco.</p>
     `,
     ingredientes: [
       {
@@ -305,47 +380,35 @@ export const recetasData: RecetasData = {
       'Si los gránulos se multiplican (cosa común con aguapanela), compártelos con amigos.',
       'Para conservar gránulos, mantenlos en agua con panela en la nevera hasta por 2 semanas.',
       'El jengibre fresco añade propiedades digestivas y un toque picante muy agradable.',
-      'Experenta con panelas de diferentes regiones - cada una aporta sabores únicos.',
+      'Prueba panelas de diferentes regiones - cada una aporta sabores únicos.',
       'El kéfir con aguapanela fermenta más rápido en clima tropical - vigila los tiempos.'
     ],
     beneficios: [
       {
-        titulo: 'Rica en minerales naturales',
-        descripcion: 'La aguapanela aporta hierro, calcio, potasio y magnesio que nutren tanto los gránulos de kéfir como tu organismo, creando una bebida probiótica más completa nutricionalmente.'
+        titulo: 'Una alternativa a los refrescos',
+        descripcion: 'Tiene gas y sabor. Queda parte del azúcar que pusiste: cuanto más fermenta, menos dulce.'
       },
       {
-        titulo: 'Diversidad microbiana excepcional',
-        descripcion: 'Los minerales de la panela favorecen el crecimiento de más de 30 cepas diferentes de bacterias y levaduras probióticas, superando la diversidad de muchos suplementos comerciales.'
+        titulo: 'Sin lactosa ni ingredientes animales',
+        descripcion: 'Sirve si no tomas leche.'
       },
       {
-        titulo: 'Energía natural sostenida',
-        descripcion: 'Los azúcares complejos de la panela proporcionan energía más estable que el azúcar refinado, evitando picos de glucosa en sangre.'
-      },
-      {
-        titulo: 'Tradición y cultura',
-        descripcion: 'Conecta con las tradiciones alimentarias latinoamericanas mientras obtienes beneficios probióticos modernos, valorando ingredientes locales y naturales.'
-      },
-      {
-        titulo: 'Digestión mejorada',
-        descripcion: 'Las enzimas producidas durante la fermentación, combinadas con las propiedades digestivas naturales de la panela, facilitan la digestión y absorción de nutrientes.'
+        titulo: 'Siempre hay para otro lote',
+        descripcion: 'Los gránulos se reutilizan y crecen con el tiempo.'
       }
     ],
     probioticosPresentes: [
       {
-        nombre: 'Lactobacillus brevis',
-        descripcion: 'Bacteria productora de ácido láctico que ayuda a mantener el equilibrio del pH intestinal y puede tener propiedades antiinflamatorias.'
+        nombre: 'Bacterias lácticas',
+        descripcion: 'Varias especies de lactobacilos, que dan la acidez. Cuáles, depende de tus gránulos.'
       },
       {
-        nombre: 'Lactobacillus casei',
-        descripcion: 'Contribuye a la salud digestiva y puede ayudar a fortalecer la respuesta inmune del organismo.'
+        nombre: 'Bacterias acéticas',
+        descripcion: 'Aportan un punto parecido al vinagre.'
       },
       {
-        nombre: 'Saccharomyces cerevisiae',
-        descripcion: 'Levadura probiótica que ayuda a mantener el equilibrio de la microbiota intestinal y puede contribuir a la síntesis de vitaminas del complejo B.'
-      },
-      {
-        nombre: 'Bifidobacterium lactis',
-        descripcion: 'Bacteria beneficiosa que coloniza el intestino grueso y puede ayudar a mejorar la función digestiva y la salud intestinal general.'
+        nombre: 'Levaduras, como Saccharomyces cerevisiae',
+        descripcion: 'Producen el gas y un poco de alcohol.'
       }
     ],
     variaciones: [
@@ -381,20 +444,20 @@ export const recetasData: RecetasData = {
       },
       {
         pregunta: '¿Por qué usar aguapanela en lugar de azúcar común?',
-        respuesta: 'La aguapanela aporta minerales naturales (hierro, calcio, potasio) que nutren mejor los gránulos de kéfir, resultando en una fermentación más vigorosa y una bebida más nutritiva. Además, conecta con tradiciones alimentarias latinoamericanas y tiene un sabor más complejo y agradable.'
+        respuesta: 'La aguapanela aporta minerales naturales (hierro, calcio, potasio) que les vienen bien a los gránulos, y la fermentación suele ser más activa. Además, conecta con tradiciones alimentarias latinoamericanas y tiene un sabor más complejo y agradable.'
       },
       {
         pregunta: '¿Dónde consigo panela de buena calidad?',
         respuesta: 'Busca panela orgánica en tiendas naturistas, mercados campesinos o supermercados en la sección de productos naturales. La panela artesanal de trapiche tradicional es ideal. Evita panelas muy refinadas o con aditivos.'
       }
     ],
-    notas: `<p>El kéfir de agua con aguapanela representa una perfecta fusión entre tradición y salud moderna. La panela no solo endulza naturalmente, sino que aporta minerales que enriquecen tanto el perfil nutricional como el sabor de la bebida.</p><p>Esta versión latinoamericana del kéfir tradicional demuestra cómo los ingredientes locales pueden mejorar recetas ancestrales, creando bebidas probióticas más nutritivas y culturalmente relevantes para nuestro contexto.</p>`,
-    beneficiosPrincipales: ['Rica en minerales naturales', 'Probióticos + tradición', 'Energía sostenida', 'Digestión mejorada']
+    notas: `Lleva algo de alcohol, que sube con el calor, el azúcar y el tiempo en botella cerrada. Abre las botellas con cuidado y a diario durante la segunda fermentación.`,
+    beneficiosPrincipales: ['Sin lácteos', 'Con gas natural', 'Los gránulos se reutilizan']
   },
 
   'chucrut-casero': {
     titulo: 'Chucrut casero tradicional',
-    descripcion: 'Repollo fermentado crujiente y ácido, rico en vitamina C y probióticos. Receta tradicional alemana fácil de preparar.',
+    descripcion: 'Repollo, sal y tres o cuatro semanas. Crujiente, ácido y muy barato.',
     imagenPrincipal: {
       src: '/images/churcrut-recetas.webp',
       alt: 'Chucrut casero en frasco de vidrio con repollo fresco'
@@ -404,9 +467,7 @@ export const recetasData: RecetasData = {
     dificultad: 'Media',
     porciones: 8,
     introduccion: `
-      <p>El chucrut es uno de los alimentos fermentados más antiguos y nutritivos del mundo. Esta preparación tradicional alemana transforma el humilde repollo en un superalimento rico en probióticos, vitamina C y enzimas digestivas.</p>
-      <p>Durante la fermentación láctica, las bacterias naturales del repollo convierten los azúcares en ácido láctico, creando un ambiente ácido que preserva el vegetal y desarrolla su característico sabor ácido y complejo.</p>
-      <p>Hacer chucrut en casa te permite controlar la calidad de los ingredientes y el nivel de sal, además de disfrutar de probióticos vivos que los productos comerciales pasteurizados no pueden ofrecer.</p>
+      <p>Repollo, sal y tiempo. La sal saca el agua del repollo y las bacterias que ya vivían en sus hojas hacen el resto: producen ácido, lo conservan y le dan su sabor.</p><p>Hay dos reglas que no se negocian: pesar la sal y mantener el repollo siempre bajo el líquido.</p>
     `,
     ingredientes: [
       {
@@ -471,7 +532,7 @@ export const recetasData: RecetasData = {
       },
       {
         paso: 'Cubrir y fermentar',
-        descripcion: 'Cubre con tela o filtro de café asegurado con banda elástica. Fermenta a temperatura ambiente (18-22°C) durante 3-4 semanas. Los primeros días revisita diariamente para presionar hacia abajo si es necesario y asegurar que permanezca sumergido.',
+        descripcion: 'Cubre con tela o filtro de café asegurado con banda elástica. Fermenta a temperatura ambiente (20-24°C) durante 3-4 semanas. Los primeros días revisita diariamente para presionar hacia abajo si es necesario y asegurar que permanezca sumergido.',
       },
       {
         paso: 'Probar y refrigerar',
@@ -488,44 +549,36 @@ export const recetasData: RecetasData = {
     ],
     beneficios: [
       {
-        titulo: 'Superalimento en vitamina C',
-        descripcion: 'El chucrut contiene más vitamina C que muchas frutas cítricas. Durante la fermentación, se preserva y concentra esta vitamina esencial para el sistema inmune.'
+        titulo: 'Fibra y vitamina C',
+        descripcion: 'Las del repollo. Parte de la vitamina C se pierde con el tiempo.'
       },
       {
-        titulo: 'Probióticos diversos y potentes',
-        descripcion: 'Contiene múltiples cepas de bacterias del ácido láctico que colonizan beneficiosamente el intestino y mejoran la salud digestiva general.'
+        titulo: 'Llega vivo a la mesa',
+        descripcion: 'Si no lo calientas. El de lata o frasco a temperatura ambiente está pasteurizado.'
       },
       {
-        titulo: 'Enzimas digestivas naturales',
-        descripcion: 'La fermentación produce enzimas que ayudan a descomponer y absorber otros alimentos, mejorando la digestión global de las comidas.'
-      },
-      {
-        titulo: 'Propiedades antiinflamatorias',
-        descripcion: 'Los compuestos bioactivos desarrollados durante la fermentación tienen efectos antiinflamatorios que pueden beneficiar la salud general.'
+        titulo: 'Dura meses',
+        descripcion: 'En la nevera y cubierto por su líquido.'
       }
     ],
     probioticosPresentes: [
       {
-        nombre: 'Lactobacillus plantarum',
-        descripcion: 'Bacteria dominante en el chucrut, conocida por su resistencia al ácido gástrico y capacidad de colonizar el intestino. Contribuye significativamente a la salud digestiva.'
+        nombre: 'Leuconostoc mesenteroides',
+        descripcion: 'Empieza la fermentación los primeros días y produce gas.'
       },
       {
         nombre: 'Lactobacillus brevis',
-        descripcion: 'Produce ácido láctico y puede tener efectos beneficiosos sobre la función inmune y la salud intestinal.'
+        descripcion: 'Toma el relevo cuando sube la acidez.'
       },
       {
-        nombre: 'Lactobacillus pentosus',
-        descripcion: 'Contribuye al desarrollo del sabor característico del chucrut y puede ayudar en la digestión de fibras complejas.'
-      },
-      {
-        nombre: 'Leuconostoc mesenteroides',
-        descripcion: 'Bacteria iniciadora de la fermentación que crea el ambiente ácido inicial y produce compuestos que dan sabor y aroma únicos.'
+        nombre: 'Lactobacillus plantarum',
+        descripcion: 'Termina el trabajo y deja el sabor ácido final.'
       }
     ],
     variaciones: [
       {
         titulo: 'Chucrut rojo',
-        descripcion: 'Usa repollo morado en lugar de blanco. El resultado es un chucrut vibrante rico en antocianinas con propiedades antioxidantes adicionales.'
+        descripcion: 'Usa repollo morado en lugar de blanco. Queda de un color rosa intenso.'
       },
       {
         titulo: 'Chucrut con zanahorias',
@@ -559,16 +612,16 @@ export const recetasData: RecetasData = {
       },
       {
         pregunta: '¿Debo hervir el chucrut antes de comerlo?',
-        respuesta: 'No es necesario y no se recomienda si quieres los beneficios probióticos. El calor destruye las bacterias beneficiosas. Puedes comerlo crudo como condimento o añadirlo a platos calientes al final de la cocción.'
+        respuesta: 'No hace falta. El calor mata las bacterias. Puedes comerlo crudo como condimento o añadirlo a platos calientes al final de la cocción.'
       }
     ],
-    notas: `<p>El chucrut casero es infinitamente superior al comercial en sabor, textura y contenido probiótico. La mayoría de los chucruts comerciales están pasteurizados, eliminando todos los probióticos vivos.</p><p>Este es un proyecto de fermentación perfecto para principiantes - es difícil que salga mal si sigues las proporciones de sal correctas y mantienes todo sumergido. ¡Disfruta experimentando con diferentes verduras y especias!</p>`,
-    beneficiosPrincipales: ['Rico en vitamina C', 'Probióticos potentes', 'Digestión mejorada']
+    notas: `Lleva bastante sal: tómalo como acompañamiento, no como plato. Si aparece moho con pelusa o la textura es babosa, tira el lote.`,
+    beneficiosPrincipales: ['Fibra y vitamina C', 'Llega vivo a la mesa', 'Dura meses']
   },
 
   'kombucha-casa': {
     titulo: 'Kombucha casera',
-    descripcion: 'Bebida probiótica efervescente hecha con té endulzado fermentado con SCOBY. Rica en probióticos y antioxidantes.',
+    descripcion: 'Té dulce que se vuelve ácido y con gas gracias a un SCOBY, en una o dos semanas.',
     imagenPrincipal: {
       src: '/images/kombucha-recetas.webp',
       alt: 'Kombucha casera en botella de vidrio con SCOBY flotando'
@@ -578,9 +631,7 @@ export const recetasData: RecetasData = {
     dificultad: 'Media',
     porciones: 8,
     introduccion: `
-      <p>La kombucha es una bebida milenaria originaria de Asia que ha conquistado el mundo por su sabor único y extraordinarios beneficios para la salud. Este "té inmortal" combina el poder antioxidante del té con una diversidad probiótica excepcional.</p>
-      <p>El proceso de fermentación crea una simbiosís perfecta entre bacterias y levaduras (SCOBY) que transforman el té endulzado en una bebida compleja, ligeramente ácida y naturalmente efervescente.</p>
-      <p>Hacer kombucha en casa te permite experimentar con diferentes tés y sabores, controlando completamente los ingredientes y obteniendo una bebida probiótica fresca y potente a una fracción del costo comercial.</p>
+      <p>La kombucha es té azucarado que fermenta gracias a un SCOBY, una película donde conviven bacterias y levaduras. En una o dos semanas el té dulce se vuelve ácido y con algo de gas.</p><p>El punto lo decides tú: a los siete días es más dulce y a los catorce se acerca al vinagre.</p>
     `,
     ingredientes: [
       {
@@ -662,38 +713,30 @@ export const recetasData: RecetasData = {
     ],
     beneficios: [
       {
-        titulo: 'Probióticos y prebióticos únicos',
-        descripcion: 'La kombucha contiene una diversidad excepcional de bacterias y levaduras beneficiosas, además de prebióticos que alimentan la microbiota intestinal.'
+        titulo: 'Una alternativa a los refrescos',
+        descripcion: 'Ácida, con gas y con menos azúcar que la mayoría si la dejas fermentar lo suficiente.'
       },
       {
-        titulo: 'Antioxidantes potentes',
-        descripcion: 'Conserva y concentra los antioxidantes del té (especialmente EGCG del té verde), que tienen propiedades antiinflamatorias y protectoras celulares.'
+        titulo: 'Compuestos del té',
+        descripcion: 'Conserva parte de los polifenoles, y también la cafeína.'
       },
       {
-        titulo: 'Desintoxicación natural',
-        descripcion: 'Los ácidos orgánicos producidos durante la fermentación pueden ayudar en los procesos naturales de desintoxicación del hígado.'
-      },
-      {
-        titulo: 'Hidratación y energía',
-        descripcion: 'Proporciona hidratación saludable con un ligero contenido de cafeína natural y vitaminas B producidas durante la fermentación.'
+        titulo: 'Barata',
+        descripcion: 'Un lote cuesta poco más que el té y el azúcar.'
       }
     ],
     probioticosPresentes: [
       {
-        nombre: 'Acetobacter xylinum',
-        descripcion: 'Bacteria que forma la matriz del SCOBY y produce ácido acético, contribuyendo al sabor característico y propiedades preservativas de la kombucha.'
+        nombre: 'Bacterias acéticas',
+        descripcion: 'Komagataeibacter, que forma el SCOBY, y Gluconobacter. Dan la acidez.'
       },
       {
-        nombre: 'Gluconobacter oxydans',
-        descripcion: 'Oxida azúcares y alcoholes, contribuyendo al equilibrio ácido de la kombucha y produciendo compuestos beneficiosos únicos.'
+        nombre: 'Levaduras',
+        descripcion: 'Convierten el azúcar en gas y un poco de alcohol, que las bacterias transforman en ácido.'
       },
       {
-        nombre: 'Saccharomyces cerevisiae',
-        descripcion: 'Levadura que fermenta azúcares produciendo alcohol (que luego se convierte en ácidos) y CO2, creando la efervescencia natural.'
-      },
-      {
-        nombre: 'Lactobacillus plantarum',
-        descripcion: 'Bacteria del ácido láctico que contribuye a la acidez y puede tener beneficios específicos para la salud digestiva e inmune.'
+        nombre: 'Lactobacilos',
+        descripcion: 'Aparecen en algunas kombuchas y en otras no.'
       }
     ],
     variaciones: [
@@ -736,13 +779,13 @@ export const recetasData: RecetasData = {
         respuesta: 'Kombucha muy ácida indica sobre-fermentación. Puedes usarla como vinagre, diluirla con agua o té frío, o usar menos líquido iniciador y fermentar menos tiempo en futuros lotes.'
       }
     ],
-    notas: `<p>La kombucha es una de las bebidas fermentadas más fascinantes - cada lote es único y evoluciona con el tiempo. El SCOBY es un organismo vivo que se adapta a tu ambiente y preferencias.</p><p>Mantén registros de tus experimentos: tipos de té, tiempos de fermentación, sabores añadidos. Esto te ayudará a replicar tus combinaciones favoritas y perfeccionar tu técnica.</p>`,
-    beneficiosPrincipales: ['Probióticos únicos', 'Antioxidantes del té', 'Hidratación saludable']
+    notas: `No la recomendamos en el embarazo, en niños ni con las defensas bajas: lleva algo de alcohol y no está pasteurizada. Para el resto, medio vaso al día es una buena cantidad para empezar.`,
+    beneficiosPrincipales: ['Menos dulce que un refresco', 'Con gas natural', 'Barata']
   },
 
   'miso-casero': {
     titulo: 'Miso casero de soya',
-    descripcion: 'Pasta tradicional japonesa rica en umami y probióticos. Proceso de fermentación largo pero gratificante.',
+    descripcion: 'Una pasta japonesa de soya, sal y koji. Se prepara en una tarde y madura durante meses.',
     imagenPrincipal: {
       src: '/images/miso-recetas.webp',
       alt: 'Miso casero en recipiente de bambú con soya fermentada'
@@ -752,9 +795,7 @@ export const recetasData: RecetasData = {
     dificultad: 'Difícil',
     porciones: 20,
     introduccion: `
-      <p>El miso es una de las joyas culinarias de Japón y uno de los alimentos fermentados más antiguos del mundo. Esta pasta de soya fermentada es el resultado de meses de paciente fermentación que transforma simples granos de soya en un condimento complejo y profundamente sabroso.</p>
-      <p>Hacer miso casero es un compromiso a largo plazo que conecta con tradiciones milenarias. El proceso requiere paciencia, pero el resultado es incomparable: un miso único, vivo y lleno de probióticos beneficiosos.</p>
-      <p>Este proyecto de fermentación te enseñará sobre la transformación profunda que pueden lograr los microorganismos y te dará una apreciación completamente nueva por este ingrediente fundamental de la cocina japonesa.</p>
+      <p>El miso es una pasta de soya, sal y koji, un arroz cultivado con el hongo <em>Aspergillus oryzae</em>. Se prepara en una tarde y se olvida durante meses.</p><p>En ese tiempo el koji rompe las proteínas de la soya y aparece el umami. Es el proyecto más largo de esta página y uno de los más fáciles de guardar: dura años.</p>
     `,
     ingredientes: [
       {
@@ -840,38 +881,30 @@ export const recetasData: RecetasData = {
     ],
     beneficios: [
       {
-        titulo: 'Proteína completa fermentada',
-        descripcion: 'El proceso de fermentación convierte las proteínas de soya en aminoácidos más biodisponibles, creando una proteína completa de fácil digestión.'
+        titulo: 'Mucho sabor con poca cantidad',
+        descripcion: 'Una cucharadita sazona un plato y puedes quitar otra sal.'
       },
       {
-        titulo: 'Enzimas digestivas activas',
-        descripcion: 'Contiene múltiples enzimas producidas durante la fermentación que ayudan en la digestión de otros alimentos y mejoran la absorción de nutrientes.'
+        titulo: 'Proteína de soya',
+        descripcion: 'En la cantidad que se usa, aporta poca.'
       },
       {
-        titulo: 'Probióticos resistentes',
-        descripcion: 'Las bacterias del miso son especialmente resistentes al ácido gástrico y tienen mayor probabilidad de llegar vivas al intestino.'
-      },
-      {
-        titulo: 'Compuestos bioactivos únicos',
-        descripcion: 'La fermentación larga produce isoflavonas modificadas y péptidos bioactivos con propiedades antioxidantes y potencialmente anticancerígenas.'
+        titulo: 'Se conserva mucho tiempo',
+        descripcion: 'La sal lo protege durante meses o años en la nevera.'
       }
     ],
     probioticosPresentes: [
       {
         nombre: 'Aspergillus oryzae',
-        descripcion: 'El hongo koji que inicia la fermentación, produce enzimas que descomponen proteínas y carbohidratos, creando sabores umami únicos.'
-      },
-      {
-        nombre: 'Lactobacillus plantarum',
-        descripcion: 'Bacteria del ácido láctico que se desarrolla durante la fermentación larga, contribuye a la acidez y conservación del miso.'
-      },
-      {
-        nombre: 'Pediococcus pentosaceus',
-        descripcion: 'Bacteria que produce ácido láctico y contribuye al desarrollo del sabor complejo durante la maduración prolongada.'
+        descripcion: 'El hongo del koji. Hace el trabajo al principio, con sus enzimas.'
       },
       {
         nombre: 'Tetragenococcus halophilus',
-        descripcion: 'Bacteria resistente a la sal que puede sobrevivir el ambiente salino del miso y contribuir a sabores únicos.'
+        descripcion: 'Bacteria que soporta mucha sal y añade acidez.'
+      },
+      {
+        nombre: 'Levaduras resistentes a la sal',
+        descripcion: 'Dan aroma durante la maduración.'
       }
     ],
     variaciones: [
@@ -911,16 +944,16 @@ export const recetasData: RecetasData = {
       },
       {
         pregunta: '¿Debo pasteurizar mi miso casero?',
-        respuesta: 'No es necesario ni recomendado. La alta salinidad y acidez del miso maduro lo preservan naturalmente. Pasteurizar destruiría los probióticos vivos que son uno de los principales beneficios del miso casero.'
+        respuesta: 'No es necesario ni recomendado. La alta salinidad y acidez del miso maduro lo preservan naturalmente. Pasteurizarlo mataría los microorganismos vivos.'
       }
     ],
-    notas: `<p>Hacer miso casero es probablemente el proyecto de fermentación más ambicioso y gratificante. Requiere compromiso a largo plazo pero conecta profundamente con tradiciones ancestrales.</p><p>Cada lote de miso casero será único - influenciado por tu ambiente local, microorganismos nativos, y técnica personal. Mantén registros detallados de cada lote para perfeccionar tu técnica a lo largo de los años.</p>`,
-    beneficiosPrincipales: ['Proteína completa', 'Probióticos resistentes', 'Sabor umami único']
+    notas: `Lleva mucha sal. Para que lleguen vivos sus microorganismos, añádelo con la sopa ya fuera del fuego.`,
+    beneficiosPrincipales: ['Mucho umami', 'Dura años', 'Poca mano de obra']
   },
 
   'yogur-cultivos-puros': {
     titulo: 'Yogur con cultivo liofilizado',
-    descripcion: 'Aprende a hacer yogur con cultivos iniciadores puros para obtener máxima potencia probiótica y control total sobre las cepas bacterianas.',
+    descripcion: 'Yogur con un cultivo en polvo en vez de otro yogur: sabes qué bacterias lleva y cada lote sale parecido.',
     imagenPrincipal: {
       src: '/images/yogurt-cultivos.webp',
       alt: 'Yogur casero hecho con cultivos puros en frascos de vidrio'
@@ -930,9 +963,7 @@ export const recetasData: RecetasData = {
     dificultad: 'Media',
     porciones: 6,
     introduccion: `
-      <p>Mientras que hacer yogur con yogur comercial es perfecto para principiantes, usar cultivos iniciadores puros te permite crear yogur de nivel profesional con cepas específicas, mayor potencia probiótica y consistencia superior.</p>
-      <p>Los cultivos puros ofrecen ventajas significativas: mayor concentración de bacterias beneficiosas (hasta 50x más que yogures comerciales), control total sobre las cepas utilizadas, y la posibilidad de hacer yogur indefinidamente sin degradación del cultivo.</p>
-      <p>Esta receta está diseñada para personas que quieren maximizar los beneficios probióticos de su yogur casero y obtener resultados consistentes y profesionales.</p>
+      <p>En vez de usar otro yogur, aquí empiezas con un cultivo en polvo. Sabes qué bacterias lleva y cada lote sale parecido al anterior.</p><p>Compensa si haces yogur a menudo o buscas una textura concreta. Si es tu primera vez, empieza por el <a href="/recetas/yogur-casero">yogur casero sencillo</a>.</p>
     `,
     ingredientes: [
       {
@@ -963,7 +994,7 @@ export const recetasData: RecetasData = {
     instrucciones: [
       {
         paso: 'Preparar cultivo iniciador',
-        descripcion: 'Saca el cultivo liofilizado del freezer 30 minutos antes de usar. Prepara un vaso pequeño con 50ml de leche tibia (37°C) para rehidratar el cultivo. Este paso es crucial para activar las bacterias dormantes.',
+        descripcion: 'Saca el cultivo liofilizado del freezer 30 minutos antes de usar. Prepara un vaso pequeño con 50ml de leche tibia (37°C) para rehidratar el cultivo. Así las bacterias se reactivan poco a poco.',
         imagen: {
           src: '/images/yogurt-iniciador-frascos.webp',
           alt: 'Cultivo liofilizado siendo rehidratado en leche tibia'
@@ -1003,56 +1034,48 @@ export const recetasData: RecetasData = {
     ],
     beneficios: [
       {
-        titulo: 'Máxima Potencia Probiótica',
-        descripcion: 'Los cultivos puros contienen 100-500 mil millones de UFC por gramo, 10-50x más concentrados que yogures comerciales.'
+        titulo: 'Resultado constante',
+        descripcion: 'Menos variación de un lote a otro que usando yogur comprado.'
       },
       {
-        titulo: 'Cepas Específicas Documentadas',
-        descripcion: 'Conoces exactamente qué bacterias estás consumiendo y sus beneficios respaldados por investigación científica.'
+        titulo: 'Sabes qué lleva',
+        descripcion: 'El sobre indica las especies y, a veces, las cepas.'
       },
       {
-        titulo: 'Consistencia Profesional',
-        descripcion: 'Resultados predecibles y repetibles, sin la variabilidad de usar yogur comercial como iniciador.'
-      },
-      {
-        titulo: 'Economía a Largo Plazo',
-        descripcion: 'Un sobre de cultivo ($3-5) puede producir yogur durante meses, reduciendo el costo por lote significativamente.'
+        titulo: 'Se digiere mejor que la leche',
+        descripcion: 'Las bacterias gastan parte de la lactosa y ayudan a digerir el resto.'
       }
     ],
     probioticosPresentes: [
       {
-        nombre: 'Lactobacillus delbrueckii subsp. bulgaricus',
-        descripcion: 'Bacteria principal del yogur, produce ácido láctico y mejora la digestión de lactosa. Concentración: 100+ millones UFC/ml.'
+        nombre: 'Lactobacillus bulgaricus',
+        descripcion: 'Da la acidez y el aroma.'
       },
       {
         nombre: 'Streptococcus thermophilus',
-        descripcion: 'Trabaja sinérgicamente con L. bulgaricus, produce folato y mejora la textura. Concentración: 100+ millones UFC/ml.'
+        descripcion: 'Arranca la fermentación y ayuda a espesar.'
       },
       {
-        nombre: 'Lactobacillus acidophilus (según cultivo)',
-        descripcion: 'Presente en cultivos premium, sobrevive mejor al tracto digestivo y coloniza el intestino delgado.'
-      },
-      {
-        nombre: 'Bifidobacterium lactis (según cultivo)',
-        descripcion: 'Añadido en cultivos avanzados, especialmente beneficioso para el sistema inmunológico y salud intestinal.'
+        nombre: 'Lactobacillus acidophilus o Bifidobacterium lactis',
+        descripcion: 'Solo si el sobre los menciona.'
       }
     ],
     variaciones: [
       {
         titulo: 'Yogur Griego Espeso',
-        descripcion: 'Después de fermentar, cuela el yogur en gasa durante 2-4 horas para eliminar suero. Obtienes yogur concentrado con doble proteína.'
+        descripcion: 'Después de fermentar, cuela el yogur en gasa durante 2-4 horas para eliminar suero. Obtienes yogur concentrado con más proteína por cucharada.'
       },
       {
-        titulo: 'Yogur con Probióticos Extra',
-        descripcion: 'Usa cultivos que incluyan L. casei, L. rhamnosus o B. longum para beneficios adicionales. Tiempo de fermentación puede extenderse.'
+        titulo: 'Yogur con otros cultivos',
+        descripcion: 'Usa cultivos que incluyan L. casei, L. rhamnosus o B. longum. La fermentación puede tardar más.'
       },
       {
         titulo: 'Yogur de Leche de Cabra',
-        descripcion: 'Sustituye leche de vaca por leche de cabra. Más digestible, sabor distintivo, requiere mismo proceso pero puede necesitar más tiempo.'
+        descripcion: 'Sustituye leche de vaca por leche de cabra. El sabor es más marcado y suele quedar menos firme.'
       },
       {
         titulo: 'Yogur Fortificado',
-        descripcion: 'Añade prebióticos (inulina), colágeno o proteína en polvo antes de fermentar para beneficios nutricionales adicionales.'
+        descripcion: 'Añade prebióticos (inulina), colágeno o proteína en polvo antes de fermentar si quieres más fibra o proteína. Cambia la textura.'
       }
     ],
     faq: [
@@ -1062,7 +1085,7 @@ export const recetasData: RecetasData = {
       },
       {
         pregunta: '¿Cuántas veces puedo reutilizar mi yogur como iniciador?',
-        respuesta: 'Con cultivos puros, puedes hacer 5-7 generaciones manteniendo potencia. Después, las bacterias se debilitan y debes usar cultivo fresco. Congela porciones de tus mejores lotes como respaldo.'
+        respuesta: 'Con cultivos puros, puedes hacer unos 5-7 lotes seguidos. Después cambia el equilibrio entre bacterias y debes usar cultivo fresco. Congela porciones de tus mejores lotes como respaldo.'
       },
       {
         pregunta: '¿Por qué mi yogur con cultivos puros salió más ácido?',
@@ -1070,15 +1093,15 @@ export const recetasData: RecetasData = {
       },
       {
         pregunta: '¿Puedo hacer yogur sin lactosa con cultivos puros?',
-        respuesta: 'Sí, usa leche sin lactosa o añade enzima lactasa antes de fermentar. Algunas cepas como L. acidophilus y B. lactis son especialmente efectivas digiriendo lactosa residual.'
+        respuesta: 'Sí, usa leche sin lactosa o añade enzima lactasa antes de fermentar.'
       },
       {
         pregunta: '¿Qué diferencia hay en sabor vs yogur comercial?',
         respuesta: 'El yogur con cultivos puros tiene sabor más limpio, menos dulce, y acidez más balanceada. La textura es más cremosa y uniforme. El sabor puede variar según las cepas específicas del cultivo.'
       }
     ],
-    notas: `<p>Usar cultivos puros representa el siguiente nivel en la elaboración de yogur casero. Requiere más precisión técnica pero ofrece control completo sobre el producto final y beneficios probióticos superiores.</p><p>Invierte en un termómetro digital preciso y yogurtera o método de temperatura controlada - son herramientas esenciales para resultados consistentes. Mantén registros detallados de cada lote para perfeccionar tu técnica personal.</p>`,
-    beneficiosPrincipales: ['Máxima potencia probiótica', 'Control total de cepas', 'Consistencia profesional', 'Economía a largo plazo']
+    notas: `Sigue la dosis y la temperatura del fabricante si no coinciden con las de aquí: cada cultivo es distinto.`,
+    beneficiosPrincipales: ['Resultado constante', 'Sabes qué cultivo usas', 'Económico a la larga']
   }
 };
 

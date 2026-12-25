@@ -11,7 +11,8 @@ export interface Country {
   name: string;
   slug: string;
   cities: City[];
-  stores: Tienda[];
+  /** Tiendas sin local que envían a domicilio. */
+  online: Tienda[];
 }
 
 function groupBy<T>(items: T[], key: (item: T) => string): Map<string, T[]> {
@@ -23,8 +24,8 @@ function groupBy<T>(items: T[], key: (item: T) => string): Map<string, T[]> {
 export const COUNTRIES: Country[] = [...groupBy(tiendasData, (t) => t.pais)].map(([name, stores]) => ({
   name,
   slug: slugify(name),
-  stores,
-  cities: [...groupBy(stores, (t) => t.ciudad)].map(([city, list]) => ({
+  online: stores.filter((t) => !t.ciudad),
+  cities: [...groupBy(stores.filter((t) => t.ciudad), (t) => t.ciudad!)].map(([city, list]) => ({
     name: city,
     slug: slugify(city),
     stores: list,

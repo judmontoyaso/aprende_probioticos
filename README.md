@@ -1,7 +1,7 @@
 # Probióticos Para Todos
 
 Sitio sobre fermentación casera y probióticos: recetas, planificador de lotes, guías, blog y directorio de tiendas.
-Next.js (App Router), Tailwind CSS y Supabase, desplegado en Vercel.
+Next.js (App Router) y Tailwind CSS, desplegado en Vercel. Sin base de datos: todo el contenido son archivos.
 
 ## Desarrollo
 
@@ -16,8 +16,6 @@ Comprobaciones antes de subir cambios: `npm run lint`, `npx tsc --noEmit` y `npm
 
 | Variable | Para qué |
 | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto de Supabase |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clave pública de Supabase |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Envío del formulario de contacto |
 | `CONTACT_TO` | Correo que recibe los mensajes (opcional) |
 
@@ -26,17 +24,16 @@ Comprobaciones antes de subir cambios: `npm run lint`, `npx tsc --noEmit` y `npm
 | Quiero cambiar… | Archivo |
 | --- | --- |
 | Una guía o página legal | `content/guias/*.md` |
-| Un artículo fijo del blog | `content/blog/*.md` |
-| Los demás artículos | `/admin` (se guardan en Supabase; formato en `docs/escribir-articulos.md`) |
+| Un artículo del blog | `content/blog/*.md` |
+| Una ficha de bacteria o de problema de salud | `content/tipos/*.md`, `content/condiciones/*.md` |
 | Una receta | `app/recetas/data.ts` |
 | Cantidades y tiempos del planificador | `lib/planner.ts` |
 | Tiendas | `app/donde-comprar/data.ts` |
-| Material y enlaces de afiliación | `lib/equipment.ts` |
+| Productos y enlaces de afiliación | `lib/products.ts` |
 | Colores y tipografía | `app/globals.css` |
 
 Las imágenes van en `public/images` en WebP. Las rutas antiguas `.png` redirigen solas.
 
-## Administración
+## Escribir contenido
 
-El acceso a `/admin` usa Supabase Auth con el rol `admin`. La preparación está explicada en la cabecera de
-`supabase/security.sql`, que además deja la base de datos cerrada a escrituras públicas.
+El formato, las reglas de fuentes y lo que hay que comprobar están en [`CLAUDE.md`](CLAUDE.md), pensado para que un agente pueda escribir y mantener el sitio.

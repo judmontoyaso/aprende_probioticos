@@ -49,6 +49,22 @@ export const FERMENTS: Ferment[] = [
     ],
   },
   {
+    id: 'kefir-leche',
+    name: 'Kéfir de leche',
+    recipe: '/recetas/kefir-leche',
+    image: '/images/kefir_photo.webp',
+    imageAlt: 'Vaso de kéfir de leche con gránulos en una cuchara',
+    base: { label: 'Leche', unit: 'litros', ingredient: 'leche entera', min: 0.25, max: 3, step: 0.25, start: 0.5 },
+    ingredients: [{ name: 'gránulos de kéfir de leche', amount: [4, 4], unit: 'cucharadas' }],
+    temperature: '18-29 °C',
+    ready: '18-24 horas',
+    steps: [
+      { hours: 12, title: 'Míralo si hace calor', detail: 'Por encima de 25 °C puede estar listo antes.' },
+      { hours: 18, title: 'Prueba', detail: 'Debe haber espesado y oler ácido. Si te gusta suave, cuélalo ya.' },
+      { hours: DAY, title: 'Cuela y a la nevera', detail: 'Pon los gránulos en leche nueva para el siguiente lote.' },
+    ],
+  },
+  {
     id: 'kefir',
     name: 'Kéfir de agua',
     recipe: '/recetas/kefir-agua',
@@ -98,7 +114,7 @@ export const FERMENTS: Ferment[] = [
     imageAlt: 'Frasco de chucrut sobre una mesa de madera',
     base: { label: 'Repollo', unit: 'kg', ingredient: 'repollo blanco', min: 0.5, max: 10, step: 0.5, start: 2 },
     ingredients: [{ name: 'sal marina sin yodo', amount: [20, 20], unit: 'g' }],
-    temperature: '18-22 °C',
+    temperature: '20-24 °C',
     ready: '3-4 semanas',
     steps: [
       { hours: DAY, title: 'Presiona el repollo', detail: 'Tiene que quedar siempre cubierto por su propia salmuera.' },

@@ -1,68 +1,26 @@
 ---
 title: Sobre nosotros
-description: Qué hacemos, qué no hacemos y cómo se financia este sitio.
+description: Qué hacemos, cómo lo escribimos y cómo se financia este sitio.
 ---
 
-### Importante
+Probióticos Para Todos ayuda a fermentar en casa y a entender qué se sabe de los probióticos, sin promesas. Es un sitio educativo: no somos un servicio médico y nada de lo que leas aquí sustituye una consulta.
 
-Somos un sitio web educativo. No somos profesionales médicos ni proporcionamos consejos médicos. Toda la información es solo para fines educativos.
+## Cómo escribimos
 
-## Nuestra Misión
+- **Primero las revisiones.** Damos prioridad a las revisiones de muchos estudios, como las de Cochrane, y a las guías médicas. Un estudio suelto o hecho en ratones se presenta como lo que es.
+- **Con enlace.** Cada afirmación sobre salud lleva la fuente para que puedas comprobarla.
+- **También lo que no funciona.** Si algo no está demostrado, lo decimos.
+- **Con ayuda de inteligencia artificial.** La usamos para buscar fuentes, redactar y revisar. Si ves un error, escríbenos y lo corregimos.
 
-Probióticos Para Todos nació con el objetivo de democratizar el acceso a información científica sobre probióticos y salud intestinal. Creemos que todos merecen entender cómo funciona su microbiota y qué dice la ciencia sobre los beneficios de los microorganismos beneficiosos.
+En diciembre de 2026 reescribimos las guías y los artículos: quitamos cifras y ejemplos que no tenían una fuente fiable detrás.
 
-### Nuestro enfoque
+## Cómo se financia
 
-- **Basado en evidencia:** Solo compartimos información respaldada por estudios científicos
-- **Lenguaje accesible:** Traducimos la ciencia compleja a términos comprensibles
-- **Educativo únicamente:** No vendemos productos ni damos consejos médicos
-- **Transparente:** Citamos todas nuestras fuentes científicas
+- **Publicidad** de Google AdSense, solo si aceptas las cookies.
+- **Enlaces de afiliación** a material de cocina o tiendas. Donde los haya, verás un aviso junto a ellos: si compras, recibimos una comisión y a ti te cuesta lo mismo.
 
-## Qué NO Hacemos
-
-- **No damos consejos médicos** - Siempre recomendamos consultar profesionales
-- **No vendemos productos** - No tenemos afiliaciones comerciales con marcas
-- **No hacemos diagnósticos** - Solo proporcionamos información general
-- **No reemplazamos al médico** - Nuestro contenido es complementario
-
-## Nuestros Valores
-
-#### Rigor Científico
-
-Basamos todo nuestro contenido en investigaciones peer-reviewed y fuentes académicas reconocidas.
-
-#### Transparencia
-
-Siempre indicamos las limitaciones de los estudios y cuando la evidencia es preliminar.
-
-#### Educación
-
-Nuestro objetivo es educar e informar, nunca sustituir el criterio médico profesional.
-
-#### Neutralidad
-
-No promovemos marcas específicas ni tenemos intereses comerciales en productos.
-
-## Nuestro Proceso Editorial
-
-1. **Investigación:** Revisamos literatura científica actual en bases de datos como PubMed, Cochrane Library y revistas especializadas en microbiología y gastroenterología.
-2. **Verificación:** Contrastamos información con múltiples fuentes científicas y organizaciones médicas reconocidas.
-3. **Simplificación:** Traducimos conceptos complejos a lenguaje accesible sin perder precisión científica.
-4. **Revisión:** Todo el contenido pasa por revisión para asegurar su precisión y el cumplimiento de nuestros estándares éticos.
-
-## Financiamiento y Sostenibilidad
-
-Para mantener este sitio web gratuito y accesible, utilizamos publicidad contextual a través de Google AdSense. Esta publicidad:
-
-- No influye en nuestro contenido editorial
-- Se selecciona automáticamente según el tema de cada página
-- No representa recomendaciones de nuestra parte
-- Puede ser desactivada por los usuarios según sus preferencias
-
-**Transparencia total:** No tenemos acuerdos comerciales con fabricantes de probióticos ni recibimos comisiones por ventas. Nuestro único ingreso proviene de publicidad contextual general.
+Nadie paga por aparecer en un artículo ni por cambiar lo que decimos. Las tiendas del directorio están porque comprobamos sus datos, no porque paguen.
 
 ## Contacto
 
-Si tienes sugerencias para mejorar nuestro contenido, detectas algún error, o tienes preguntas sobre nuestro enfoque editorial, no dudes en contactarnos.
-
-Escribe a contacto@probioticosparatodos.com o usa el [formulario de contacto](/contacto).
+Para correcciones, sugerencias o añadir una tienda, usa el [formulario](/contacto) o escribe a contacto@probioticosparatodos.com.

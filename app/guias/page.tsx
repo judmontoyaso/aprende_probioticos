@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
-import { condicionesData } from '../condiciones/data';
-import { tiposData } from '../tipos/data';
-import { getDoc } from '@/lib/content';
+import { getDoc, getDocs } from '@/lib/content';
 import Card from '../ui/Card';
 import PageHead from '../ui/PageHead';
 
@@ -14,8 +12,8 @@ export const metadata: Metadata = {
 export default function GuidesPage() {
   const basics = ['que-son', 'beneficios', 'tipos', 'como-elegir'].map((slug) => getDoc('guias', slug)!);
   const deeper = [
-    ...Object.entries(tiposData).map(([slug, t]) => ({ href: `/tipos/${slug}`, ...t })),
-    ...Object.entries(condicionesData).map(([slug, c]) => ({ href: `/condiciones/${slug}`, ...c })),
+    ...getDocs('tipos').map((d) => ({ href: `/tipos/${d.slug}`, ...d })),
+    ...getDocs('condiciones').map((d) => ({ href: `/condiciones/${d.slug}`, ...d })),
   ];
   return (
     <>
@@ -24,13 +22,13 @@ export default function GuidesPage() {
         <h2 className="text-[clamp(1.7rem,3.5vw,2.3rem)]">Empieza por aquí</h2>
         <div className="mt-7 grid gap-x-7 gap-y-10 sm:grid-cols-2">
           {basics.map((d) => (
-            <Card key={d.slug} href={`/${d.slug}`} image={d.slug === 'beneficios' ? '/images/probiotic_foods.webp' : d.image!} imageAlt={d.slug === 'beneficios' ? 'Alimentos con probióticos sobre una mesa' : d.imageAlt!} title={d.title} text={d.description} />
+            <Card key={d.slug} href={`/${d.slug}`} image={d.slug === 'beneficios' ? '/images/probiotic_foods.webp' : d.image} imageAlt={d.slug === 'beneficios' ? 'Alimentos con probióticos sobre una mesa' : d.imageAlt} title={d.title} text={d.description} />
           ))}
         </div>
         <h2 className="mt-16 text-[clamp(1.7rem,3.5vw,2.3rem)]">Al detalle</h2>
         <div className="mt-7 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {deeper.map((d) => (
-            <Card key={d.href} href={d.href} image={d.imagenPrincipal.src} imageAlt={d.imagenPrincipal.alt} title={d.titulo} />
+            <Card key={d.href} href={d.href} image={d.image} imageAlt={d.imageAlt} title={d.title} />
           ))}
         </div>
       </section>

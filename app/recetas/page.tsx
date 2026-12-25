@@ -6,7 +6,7 @@ import PageHead from '../ui/PageHead';
 
 export const metadata: Metadata = {
   title: 'Recetas de alimentos fermentados caseros',
-  description: 'Yogur, kéfir de agua, kombucha, chucrut y miso caseros, con cantidades, tiempos y fotos de cada paso.',
+  description: 'Yogur, kéfir de leche y de agua, kombucha, chucrut y miso caseros, con cantidades, tiempos y fotos de cada paso.',
   alternates: { canonical: '/recetas' },
   openGraph: { images: ['/images/hero-recetas.webp'] },
 };

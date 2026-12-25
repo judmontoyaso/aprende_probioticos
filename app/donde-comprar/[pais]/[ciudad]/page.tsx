@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import PageHead from '../../../ui/PageHead';
 import StoreList, { StoreCta, StoreFootnote } from '../../StoreList';
 import { COUNTRIES, getCountry } from '../../utils';
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { country, city } = found;
   return {
     title: `Dónde comprar probióticos en ${city.name}`,
-    description: `Tiendas con probióticos y fermentados en ${city.name}, ${country.name}: direcciones, horarios y marcas.`,
+    description: `Tiendas con probióticos y fermentados en ${city.name}, ${country.name}: direcciones, horarios y qué vende cada una.`,
     alternates: { canonical: `/donde-comprar/${country.slug}/${city.slug}` },
   };
 }
@@ -42,6 +43,12 @@ export default async function CityPage({ params }: Props) {
       />
       <div className="wrap py-8">
         <StoreList stores={city.stores} />
+        {country.online.length > 0 && (
+          <p className="mt-10 text-lg">
+            ¿No te queda cerca?{' '}
+            <Link href={`/donde-comprar/${country.slug}#en-linea`} className="link">Tiendas en línea que envían en {country.name}</Link>.
+          </p>
+        )}
         <StoreFootnote />
       </div>
       <StoreCta />

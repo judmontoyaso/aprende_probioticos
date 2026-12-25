@@ -1,12 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { categoryLabel, listArticles } from '@/lib/articles';
-import { formatDate } from '@/lib/site';
+import { ARTICLES, categoryLabel } from '@/lib/articles';
 import Card from '../ui/Card';
 import PageHead from '../ui/PageHead';
-
-export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Blog sobre probióticos y fermentación',
@@ -14,10 +11,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/blog' },
 };
 
-export default async function BlogPage() {
-  const articles = await listArticles();
-  const lead = articles.find((a) => a.featured) ?? articles[0];
-  const rest = articles.filter((a) => a !== lead);
+export default function BlogPage() {
+  const lead = ARTICLES.find((a) => a.featured) ?? ARTICLES[0];
+  const rest = ARTICLES.filter((a) => a !== lead);
 
   return (
     <>
@@ -40,7 +36,7 @@ export default async function BlogPage() {
               </Link>
             </h2>
             <p className="mt-4 text-lg">{lead.description}</p>
-            <p className="mt-3 text-gris">{categoryLabel(lead.category)}, {formatDate(lead.date)}</p>
+            <p className="mt-3 text-gris">{categoryLabel(lead.category)}</p>
           </div>
         </article>
         <div className="mt-14 grid gap-x-7 gap-y-12 border-t border-linea pt-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -52,7 +48,7 @@ export default async function BlogPage() {
               image={a.image}
               imageAlt={a.imageAlt}
               title={a.title}
-              meta={`${categoryLabel(a.category)}, ${formatDate(a.date)}`}
+              meta={categoryLabel(a.category)}
               text={a.description}
             />
           ))}

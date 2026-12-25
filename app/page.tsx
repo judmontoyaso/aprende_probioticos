@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { categoryLabel, listArticles } from '@/lib/articles';
+import { ARTICLES, categoryLabel } from '@/lib/articles';
 import { RECIPES } from '@/lib/recipes';
 import Card from './ui/Card';
 import Planner from './ui/Planner';
 import { COUNTRIES } from './donde-comprar/utils';
 
-export const revalidate = 3600;
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const GUIDES = [
@@ -17,9 +16,7 @@ const GUIDES = [
   { href: '/como-elegir', title: 'Cómo elegir uno', text: 'Qué mirar en la etiqueta antes de pagar.' },
 ];
 
-export default async function Home() {
-  const articles = (await listArticles()).slice(0, 3);
-
+export default function Home() {
   return (
     <>
       <Planner
@@ -90,7 +87,7 @@ export default async function Home() {
           <Link href="/blog" className="link">Ver todos</Link>
         </div>
         <div className="mt-8 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {articles.map((a) => (
+          {ARTICLES.slice(0, 3).map((a) => (
             <Card illustrated key={a.slug} href={`/blog/${a.slug}`} image={a.image} imageAlt={a.imageAlt} title={a.title} meta={categoryLabel(a.category)} />
           ))}
         </div>

@@ -2,8 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // El blog se regenera en el servidor y necesita leer estos archivos.
-  outputFileTracingIncludes: { '/blog/[slug]': ['./content/**/*'], '/blog': ['./content/**/*'], '/': ['./content/**/*'], '/sitemap.xml': ['./content/**/*'] },
   async headers() {
     return [
       {
@@ -63,9 +61,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Rediseño: páginas fusionadas e imágenes convertidas a WebP
-      { source: '/salud-humana', destination: '/blog/salud-humana', permanent: true },
+      { source: '/salud-humana', destination: '/beneficios', permanent: true },
+      { source: '/blog/salud-humana', destination: '/beneficios', permanent: true },
+      { source: '/recetas/kefir-de-leche', destination: '/recetas/kefir-leche', permanent: true },
       { source: '/donde-comprar/buscador', destination: '/donde-comprar', permanent: true },
       { source: '/images/:file(.*)\\.png', destination: '/images/:file.webp', permanent: true },
+      { source: '/blog/probioticos-aliados', destination: '/blog/probioticos-sistema-inmune', permanent: true },
+      { source: '/donde-comprar/colombia/fredonia', destination: '/donde-comprar/colombia', permanent: true },
       // Redirects de estructura antigua
       {
         source: '/recursos/articulos',
@@ -91,11 +93,6 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/recetas/kefir-de-agua',
-        destination: '/recetas/kefir-agua',
-        permanent: true,
-      },
-      {
-        source: '/recetas/kefir-de-leche',
         destination: '/recetas/kefir-agua',
         permanent: true,
       },
@@ -152,12 +149,6 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'bjpcnewtuuttgwozqqok.supabase.co',
-      },
-    ],
   },
 };
 

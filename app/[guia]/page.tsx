@@ -33,7 +33,7 @@ export default async function GuidePage({ params }: Props) {
   return (
     <>
       <PageHead title={doc.title} intro={doc.description} crumbs={legal ? [] : [{ href: '/guias', label: 'Guías' }]} />
-      <LongRead source={doc.body} format="md" image={doc.image} imageAlt={doc.imageAlt} ads={!legal} />
+      <LongRead source={doc.body} image={doc.image} imageAlt={doc.imageAlt} ads={!legal} />
     </>
   );
 }

@@ -5,13 +5,11 @@ import Markdown, { headings } from './Markdown';
 /** Cuerpo de una guía o un artículo: imagen, índice que acompaña y texto. */
 export default function LongRead({
   source,
-  format,
   image,
   imageAlt,
   ads = true,
 }: {
   source: string;
-  format: 'md' | 'mdx';
   image?: string;
   imageAlt?: string;
   ads?: boolean;
@@ -47,7 +45,7 @@ export default function LongRead({
             <div className="pb-5">{list}</div>
           </details>
         )}
-        <Markdown source={source} format={format} />
+        <Markdown source={source} />
         {ads && <AdSlot />}
       </div>
       {toc.length > 2 && (

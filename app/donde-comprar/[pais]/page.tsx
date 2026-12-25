@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { productsForCountry } from '@/lib/products';
+import { ProductList } from '../../ui/Affiliate';
 import PageHead from '../../ui/PageHead';
 import StoreList, { StoreCta, StoreFootnote } from '../StoreList';
 import { COUNTRIES, getCountry } from '../utils';
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!country) return {};
   return {
     title: `Dónde comprar probióticos en ${country.name}`,
-    description: `Tiendas con probióticos y fermentados en ${country.cities.map((c) => c.name).join(', ')}: direcciones, horarios y marcas.`,
+    description: `Dónde encontrar kéfir, kombucha y probióticos en ${country.name}: ${[...country.cities.map((c) => c.name), ...(country.online.length ? ['tiendas en línea'] : [])].join(', ')}.`,
     alternates: { canonical: `/donde-comprar/${country.slug}` },
   };
 }
@@ -35,6 +37,13 @@ export default async function CountryPage({ params }: Props) {
             <StoreList stores={city.stores} />
           </section>
         ))}
+        {country.online.length > 0 && (
+          <section id="en-linea" className="scroll-mt-24">
+            <h2 className="text-[clamp(1.7rem,3.5vw,2.3rem)]">En línea, con envío</h2>
+            <StoreList stores={country.online} />
+          </section>
+        )}
+        <ProductList title="Material para fermentar en casa" products={productsForCountry(country.slug)} only={country.slug} />
         <StoreFootnote />
       </div>
       <StoreCta />

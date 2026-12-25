@@ -92,7 +92,7 @@ Identificador único y permanente para artículos científicos. Como un DNI para
 
 ### Revisión por Pares (Peer Review)
 
-Proceso donde expertos evalúan un estudio antes de publicarse. Garantía de calidad científica.
+Proceso donde expertos evalúan un estudio antes de publicarse. Es un filtro, no una garantía.
 
 ### Placebo
 

@@ -3,9 +3,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FERMENTS } from '@/lib/planner';
+import { productsForRecipe } from '@/lib/products';
 import { RECIPES } from '@/lib/recipes';
 import { SITE } from '@/lib/site';
 import AdSlot from '../../ui/AdSlot';
+import { ProductList } from '../../ui/Affiliate';
 import Card from '../../ui/Card';
 import Faq from '../../ui/Faq';
 import JsonLd from '../../ui/JsonLd';
@@ -114,6 +116,7 @@ export default async function RecipePage({ params }: Props) {
             ))}
           </ol>
 
+          <div className="mt-14 empty:hidden"><ProductList title="Material para esta receta" products={productsForRecipe(r.slug)} /></div>
           <AdSlot />
 
           <div className="prose mt-14 max-w-[70ch]">

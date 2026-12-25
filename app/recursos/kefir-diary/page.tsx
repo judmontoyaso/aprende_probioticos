@@ -50,7 +50,8 @@ export default function KefirDiaryPage() {
             ))}
           </dl>
           <p className="mt-8">
-            ¿Sin lácteos? Prueba el <Link href="/recetas/kefir-agua" className="link">kéfir de agua con panela</Link> y
+            Empieza por la receta de <Link href="/recetas/kefir-leche" className="link">kéfir de leche</Link>. ¿Sin
+            lácteos? Prueba el <Link href="/recetas/kefir-agua" className="link">kéfir de agua con panela</Link>. Y
             calcula tu lote con el <Link href="/planificador" className="link">planificador</Link>.
           </p>
         </div>

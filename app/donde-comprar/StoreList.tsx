@@ -1,22 +1,39 @@
 import Link from 'next/link';
 import type { Tienda } from './data';
 
+function checked(month: string): string {
+  return new Date(`${month}-15T12:00:00Z`).toLocaleDateString('es', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
 function Store({ store }: { store: Tienda }) {
-  const site = store.urlProbioticos ?? store.web;
   return (
     <li className="grid gap-x-10 gap-y-4 border-t border-linea py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_11rem]">
       <div>
         <h3 className="text-[1.4rem]">{store.nombre}</h3>
-        <p className="mt-1">{store.direccion}</p>
+        {store.direccion && <p className="mt-1">{store.direccion}</p>}
         {store.horarios && <p className="mt-1 text-gris">{store.horarios}</p>}
         {store.telefono && <p className="mt-1 text-gris">Tel. {store.telefono}</p>}
       </div>
       <div>
-        <p>{store.tiposProbioticos.join(', ')}</p>
-        {store.marcas && <p className="mt-1 text-gris">Marcas: {store.marcas.join(', ')}</p>}
-        <p className="mt-1 text-gris">{store.ventaOnline ? 'Vende también en línea' : 'Solo en tienda'}</p>
+        <p>{store.productos}</p>
+        {store.nota && <p className="mt-1 text-gris">{store.nota}</p>}
+        <p className="mt-1 text-[0.95rem] text-gris">
+          <a href={store.fuente} rel="noopener noreferrer" className="underline underline-offset-4">Comprobado</a> en {checked(store.verificado)}
+        </p>
       </div>
-      {site && <a href={site} rel="noopener noreferrer" className="btn self-start">Ver tienda</a>}
+      <div>
+        <a
+          href={store.urlAfiliado ?? store.web}
+          rel={store.urlAfiliado ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
+          aria-label={`Ver la web de ${store.nombre}`}
+          className="btn w-full"
+        >
+          Ver tienda
+        </a>
+        {store.urlAfiliado && (
+          <p className="mt-2 text-[0.95rem] text-gris">Enlace de afiliado: si compras, recibimos una comisión, sin coste para ti.</p>
+        )}
+      </div>
     </li>
   );
 }
@@ -24,7 +41,7 @@ function Store({ store }: { store: Tienda }) {
 export default function StoreList({ stores }: { stores: Tienda[] }) {
   return (
     <ul className="mt-5 border-b border-linea">
-      {stores.map((s) => <Store key={`${s.nombre}-${s.direccion}`} store={s} />)}
+      {stores.map((s) => <Store key={s.nombre} store={s} />)}
     </ul>
   );
 }
@@ -32,8 +49,8 @@ export default function StoreList({ stores }: { stores: Tienda[] }) {
 export function StoreFootnote() {
   return (
     <p className="mt-10 max-w-2xl text-gris">
-      Datos recogidos de fuentes públicas en septiembre de 2024. Los horarios pueden haber cambiado: confírmalos con la
-      tienda antes de ir.
+      Cada ficha enlaza la página de la que salen sus datos y dice cuándo la comprobamos. Los horarios cambian,
+      sobre todo en festivos: confírmalos antes de ir.
     </p>
   );
 }
